@@ -12,12 +12,18 @@ BEGIN
     WHERE n.nspname = 'public'
       AND p.prosecdef
       AND has_function_privilege('anon', p.oid, 'EXECUTE')
+      AND p.proname NOT IN ('expire_stale_requests', 'handle_new_user', 'log_ride_status')
   LOOP
     EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM PUBLIC, anon', v_signature);
     EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO authenticated', v_signature);
   END LOOP;
 END;
-$$;
+$;
+
+-- These are internal cron/trigger functions, never client RPCs.
+REVOKE EXECUTE ON FUNCTION public.expire_stale_requests() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.log_ride_status() FROM PUBLIC, anon, authenticated;
 
 -- Pin the search_path for the seven public helpers flagged by the Supabase advisor.
 -- These functions use public objects explicitly or resolve their own objects in public.
