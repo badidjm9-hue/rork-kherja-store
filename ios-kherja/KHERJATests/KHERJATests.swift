@@ -50,8 +50,35 @@ struct KHERJATests {
         #expect(AuthRules.exceptionKey(URLError(.timedOut)) == "err_network")
     }
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    private func token(payload: String) -> String {
+        let encoded = Data(payload.utf8).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+        return "header.\(encoded).signature"
+    }
+
+    @Test func tokenStoreReadsSubjectFromJwt() {
+        let id = UUID(uuidString: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")!
+        let jwt = token(payload: "{\"sub\":\"\(id.uuidString)\"}")
+        #expect(TokenStore.subject(of: jwt) == id)
+    }
+
+    @Test func tokenStoreRejectsMalformedOrMissingSubject() {
+        #expect(TokenStore.subject(of: "not-a-jwt") == nil)
+        #expect(TokenStore.subject(of: token(payload: "{\"exp\":2000000000}")) == nil)
+        #expect(TokenStore.subject(of: token(payload: "not-json")) == nil)
+    }
+
+    @Test func tokenStoreReadsExpiryFromJwt() {
+        let jwt = token(payload: "{\"exp\":2000000000}")
+        #expect(TokenStore.expiry(of: jwt) == Date(timeIntervalSince1970: 2_000_000_000))
+    }
+
+    @Test func tokenStoreRejectsInvalidExpiry() {
+        #expect(TokenStore.expiry(of: "not-a-jwt") == nil)
+        #expect(TokenStore.expiry(of: token(payload: "{\"exp\":\"later\"}")) == nil)
+        #expect(TokenStore.expiry(of: token(payload: "not-json")) == nil)
     }
 
 }
