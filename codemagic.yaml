@@ -17,6 +17,9 @@ workflows:
         - pattern: "feature/kherja-continue"
           include: true
           source: true
+        - pattern: "feature/kherja-premium-motion"
+          include: true
+          source: true
       cancel_previous_builds: true
     cache:
       cache_paths:
@@ -62,6 +65,9 @@ workflows:
         - pattern: "feature/kherja-integrated"
           include: true
           source: true
+        - pattern: "feature/kherja-premium-motion"
+          include: true
+          source: true
       cancel_previous_builds: true
     scripts:
       - name: Check Supabase variables are set (values are never printed)
@@ -105,6 +111,9 @@ workflows:
         - push
       branch_patterns:
         - pattern: "feature/kherja-integrated"
+          include: true
+          source: true
+        - pattern: "feature/kherja-premium-motion"
           include: true
           source: true
       cancel_previous_builds: true
@@ -163,6 +172,9 @@ workflows:
         - push
       branch_patterns:
         - pattern: "feature/kherja-integrated"
+          include: true
+          source: true
+        - pattern: "feature/kherja-premium-motion"
           include: true
           source: true
       cancel_previous_builds: true
