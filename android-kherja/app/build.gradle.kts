@@ -74,6 +74,7 @@ dependencies {
     implementation(libs.osmdroid.android)
     implementation("com.google.firebase:firebase-messaging:24.1.1")
     debugImplementation(libs.androidx.ui.tooling)
+    testImplementation("junit:junit:4.13.2")
 }
 
 // ---------------------------------------------------------------------------
