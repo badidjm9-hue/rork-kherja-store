@@ -5,6 +5,7 @@
 //  Created by Rork on November 23, 2026.
 //
 
+import Foundation
 import Testing
 @testable import KHERJA
 
