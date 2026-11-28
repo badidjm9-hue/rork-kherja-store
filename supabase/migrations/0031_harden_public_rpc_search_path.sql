@@ -18,7 +18,7 @@ BEGIN
     EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO authenticated', v_signature);
   END LOOP;
 END;
-$;
+$$;
 
 -- These are internal cron/trigger functions, never client RPCs.
 REVOKE EXECUTE ON FUNCTION public.expire_stale_requests() FROM PUBLIC, anon, authenticated;
