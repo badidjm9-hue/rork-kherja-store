@@ -18,6 +18,7 @@ android {
         applicationId = "app.rork.h04xk59ettzrqz7c6l4wp"
         minSdk = 24
         targetSdk = 36
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = 1
         versionName = "1.0"
     }
@@ -75,6 +76,8 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging:24.1.1")
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
 
 // ---------------------------------------------------------------------------
