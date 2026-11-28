@@ -192,6 +192,14 @@ workflows:
         working_directory: web-kherja-admin
         script: |
           npm install --no-audit --no-fund --package-lock=false
+      - name: Lint admin dashboard
+        working_directory: web-kherja-admin
+        script: |
+          npm run lint
+      - name: Run admin unit and browser test suites
+        working_directory: web-kherja-admin
+        script: |
+          npm run test
       - name: Build admin dashboard
         working_directory: web-kherja-admin
         script: |
