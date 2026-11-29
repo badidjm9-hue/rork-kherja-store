@@ -269,7 +269,7 @@ export function RideDetail({ id }: { id: string }) {
         <p className="kj-num text-xs text-muted-foreground" dir="ltr">#{r.id.slice(0, 8)}</p>
       </SheetHeader>
 
-      <div className="relative rounded-2xl border bg-card p-4">
+      <div className="relative rounded-xl border bg-card p-4">
         <div className="absolute bottom-9 start-[23px] top-9 w-px border-s-2 border-dashed border-primary/30" />
         <div className="flex items-start gap-3">
           <span className="mt-1 h-3 w-3 shrink-0 rounded-full bg-primary ring-4 ring-primary/15" />
@@ -294,7 +294,7 @@ export function RideDetail({ id }: { id: string }) {
         <Info k={t("Distance", "المسافة")} v={r.distance_km != null ? `${num(r.distance_km, 1)} km` : "—"} sub={r.city} />
       </div>
 
-      <div className="rounded-2xl border bg-card p-4">
+      <div className="rounded-xl border bg-card p-4">
         <p className="mb-3 font-bold">{t("Prix (verrouillé à l'acceptation)", "السعر (مثبت عند القبول)")}</p>
         <div className="space-y-2 text-sm">
           <Row k={t("Estimation serveur", "تقدير الخادم")} v={money(r.estimated_fare)} />

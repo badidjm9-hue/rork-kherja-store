@@ -111,7 +111,7 @@ export default function Deliveries() {
         {rows.map((o) => {
           const st = deliveryStatus(t, o.status);
           return (
-            <div key={o.id} className="rounded-2xl border bg-card p-4 text-sm">
+            <div key={o.id} className="rounded-xl border bg-card p-4 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Pill tone={st.tone}>{st.label}</Pill>

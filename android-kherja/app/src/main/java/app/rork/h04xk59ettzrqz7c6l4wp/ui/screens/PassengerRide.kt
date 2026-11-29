@@ -291,7 +291,7 @@ fun RequestScreen(state: AppState, requestId: String) {
                     value = draft, onValueChange = { draft = it.take(500) },
                     placeholder = { Text(state.l("write_message")) },
                     singleLine = true,
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(KJ.radiusSheet),
                     colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = KJ.canvas, focusedContainerColor = KJ.canvas, unfocusedBorderColor = Color.Transparent),
                     modifier = Modifier.weight(1f),
                 )
@@ -343,7 +343,7 @@ fun RouteLines(from: String, to: String) {
 @Composable
 private fun OfferCard(state: AppState, offer: Offer, isBest: Boolean, accepting: Boolean, onAccept: () -> Unit) {
     val d = offer.driver
-    KJCard(Modifier.fillMaxWidth().then(if (isBest) Modifier.border(2.dp, KJ.success, RoundedCornerShape(22.dp)) else Modifier), padding = 14.dp) {
+    KJCard(Modifier.fillMaxWidth().then(if (isBest) Modifier.border(2.dp, KJ.success, RoundedCornerShape(KJ.radiusCard)) else Modifier), padding = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Avatar(d?.name ?: "K")
             Spacer(Modifier.width(12.dp))

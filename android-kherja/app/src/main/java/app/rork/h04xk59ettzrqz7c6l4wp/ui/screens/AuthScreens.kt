@@ -116,12 +116,12 @@ private fun bi(state: AppState, key: String): Pair<String, String> {
     return if (state.language == "ar") ar to fr else fr to ar
 }
 
-/** Frosted-glass surface: translucent white, hairline highlight border, soft blue shadow. */
-private fun Modifier.glass(shape: Shape = RoundedCornerShape(22.dp)): Modifier =
+/** Solid white surface with hairline border and soft shadow (no glass blur). */
+private fun Modifier.glass(shape: Shape = RoundedCornerShape(KJ.radiusCard)): Modifier =
     this.shadow(KJ.shadowElevation, shape, ambientColor = KJ.shadowColor.copy(alpha = 0.10f), spotColor = KJ.shadowColor.copy(alpha = 0.10f))
         .clip(shape)
-        .background(Color.White.copy(alpha = 0.80f))
-        .border(1.dp, Color.White.copy(alpha = 0.95f), shape)
+        .background(Color.White)
+        .border(1.dp, KJ.softBlueMid.copy(alpha = 0.6f), shape)
 
 @Composable
 private fun GlassField(
@@ -196,9 +196,9 @@ private fun BiButton(
     onClick: () -> Unit,
 ) {
     val (primary, secondary) = bi(state, labelKey)
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(KJ.radiusButton)
     Row(
-        Modifier.fillMaxWidth().height(64.dp)
+        Modifier.fillMaxWidth().height(KJ.buttonHeight)
             .shadow(3.dp, shape, ambientColor = KJ.blue.copy(alpha = 0.35f), spotColor = KJ.blue.copy(alpha = 0.35f))
             .clip(shape).background(brush)
             .alpha(if (loading) 0.85f else 1f)
@@ -221,12 +221,12 @@ private fun BiButton(
 
 @Composable
 private fun AuthTabs(state: AppState, register: Boolean, onSelect: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(30.dp)).padding(4.dp)) {
+    Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(KJ.radiusButton)).padding(4.dp)) {
         listOf(false to "auth_login_tab", true to "auth_register_tab").forEach { (isRegister, key) ->
             val active = register == isRegister
             val (primary, secondary) = bi(state, key)
             Row(
-                Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(26.dp))
+                Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(KJ.radiusButton))
                     .background(if (active) KJ.burgundyGradient else SolidColor(Color.Transparent))
                     .clickable { onSelect(isRegister) },
                 horizontalArrangement = Arrangement.Center,
@@ -248,7 +248,7 @@ private fun AuthTabs(state: AppState, register: Boolean, onSelect: (Boolean) -> 
 @Composable
 private fun SocialButton(label: String, icon: Int, modifier: Modifier, onClick: () -> Unit) {
     Row(
-        modifier.height(54.dp).glass(RoundedCornerShape(27.dp)).clickable(onClick = onClick).padding(horizontal = 10.dp),
+        modifier.height(54.dp).glass(RoundedCornerShape(KJ.radiusControl)).clickable(onClick = onClick).padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -303,7 +303,7 @@ private fun CheckBox(checked: Boolean, onToggle: () -> Unit) {
 @Composable
 private fun RoleChoice(state: AppState, labelKey: String, image: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val (primary, secondary) = bi(state, labelKey)
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(KJ.radiusCard)
     Row(
         modifier.height(76.dp).glass(shape)
             .border(if (selected) 2.dp else 0.dp, if (selected) KJ.blue else Color.Transparent, shape)

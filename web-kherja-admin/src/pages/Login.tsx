@@ -69,7 +69,7 @@ export default function Login() {
           <rect width="100%" height="100%" fill="url(#roads)" />
         </svg>
         <div className="relative flex h-full flex-col justify-between p-14 text-white">
-          <div className="inline-flex w-fit items-center gap-3 rounded-2xl bg-white px-4 py-3">
+          <div className="inline-flex w-fit items-center gap-3 rounded-xl bg-white px-4 py-3">
             <img src="/brand/kj-logo.png" alt="KHERJA" className="h-10 w-auto" />
           </div>
           <div>
@@ -121,7 +121,7 @@ export default function Login() {
 
             {denied && session ? (
               <div className="mt-8 space-y-4">
-                <div className="flex gap-3 rounded-2xl border border-bordeaux/20 bg-bordeaux-soft p-4 text-sm text-bordeaux">
+                <div className="flex gap-3 rounded-xl border border-bordeaux/20 bg-bordeaux-soft p-4 text-sm text-bordeaux">
                   <ShieldAlert className="h-5 w-5 shrink-0" />
                   <div>
                     <p className="font-bold">{t("Accès refusé", "تم رفض الدخول")}</p>

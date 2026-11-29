@@ -92,7 +92,7 @@ export function StatCard({
 export function EmptyState({ icon: Icon, title, body }: { icon: LucideIcon; title: string; body?: string }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-primary">
+      <span className="grid h-14 w-14 place-items-center rounded-xl bg-accent text-primary">
         <Icon className="h-6 w-6" />
       </span>
       <p className="mt-4 font-semibold text-foreground">{title}</p>

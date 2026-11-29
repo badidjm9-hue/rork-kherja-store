@@ -83,13 +83,13 @@ struct MySpaceCard: View {
     var body: some View {
         VStack(spacing: 0) {
             row("mappin.and.ellipse", store.l("places_title"), store.l("places_subtitle"), nil, .places)
-            Divider().overlay(Color(hex: 0xE8EAF1))
+            Divider().overlay(KJ.softBlueMid.opacity(0.6))
             row("bell", store.l("notif_title"), store.l("notif_subtitle"), unread > 0 ? "\(unread)" : nil, .notifications)
             if store.role == "driver" {
-                Divider().overlay(Color(hex: 0xE8EAF1))
+                Divider().overlay(KJ.softBlueMid.opacity(0.6))
                 row("car.side", store.l("vehicles_title"), store.l("vehicles_subtitle"), nil, .vehicles)
             }
-            Divider().overlay(Color(hex: 0xE8EAF1))
+            Divider().overlay(KJ.softBlueMid.opacity(0.6))
             row("lifepreserver", store.l("support_title"), store.l("support_subtitle"), nil, .support)
         }
         .kjCard(padding: 4)
@@ -667,7 +667,7 @@ struct SupportView: View {
                         }
                         .tint(KJ.blue)
                         TextEditor(text: $message).frame(minHeight: 110)
-                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(hex: 0xE8EAF1)))
+                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(KJ.softBlueMid.opacity(0.6)))
                         Button { Task { await sendTicket() } } label: { Text(store.l("ticket_send")).frame(maxWidth: .infinity) }
                             .buttonStyle(KJButtonStyle()).disabled(busy)
                     }

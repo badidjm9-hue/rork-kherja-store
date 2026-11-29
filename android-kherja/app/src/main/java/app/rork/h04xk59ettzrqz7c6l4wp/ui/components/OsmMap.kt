@@ -56,6 +56,20 @@ fun OsmMap(
         Configuration.getInstance().osmdroidTileCache = context.cacheDir.resolve("tiles")
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
+            // Light, desaturated base map so the royal-blue route and markers carry the colour.
+            overlayManager.tilesOverlay.setColorFilter(
+                android.graphics.ColorMatrixColorFilter(
+                    android.graphics.ColorMatrix().apply {
+                        setSaturation(0.35f)
+                        postConcat(android.graphics.ColorMatrix(floatArrayOf(
+                            1f, 0f, 0f, 0f, 22f,
+                            0f, 1f, 0f, 0f, 22f,
+                            0f, 0f, 1f, 0f, 26f,
+                            0f, 0f, 0f, 1f, 0f,
+                        )))
+                    },
+                ),
+            )
             setMultiTouchControls(true)
             zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
             isTilesScaledToDpi = true

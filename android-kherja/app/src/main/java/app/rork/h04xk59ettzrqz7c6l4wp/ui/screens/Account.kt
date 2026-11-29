@@ -246,7 +246,7 @@ fun WalletScreen(state: AppState, driver: Boolean) {
             item { ScreenHeader(if (driver) state.l("tab_earnings") else state.l("my_wallet"), state.l("wallet_subtitle")) }
             item {
                 Column(
-                    Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp))
+                    Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(KJ.radiusButton))
                         .background(if (driver) KJ.buttonGradient else KJ.burgundyGradient).padding(22.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

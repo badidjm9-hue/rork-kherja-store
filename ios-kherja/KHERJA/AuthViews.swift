@@ -72,13 +72,12 @@ nonisolated enum AuthRules {
 // MARK: - Glass building blocks
 
 extension View {
-    /// Frosted glass: ultra-thin material, white tint, hairline highlight, soft blue shadow.
-    func kjGlass(cornerRadius: CGFloat = 22) -> some View {
+    /// Solid white surface with hairline border and soft shadow (kept under the old name; no glass blur).
+    func kjGlass(cornerRadius: CGFloat = KJ.Radius.control) -> some View {
         background(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(Color.white.opacity(0.55)))
-                .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).strokeBorder(Color.white.opacity(0.9), lineWidth: 1))
+                .fill(.white)
+                .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).strokeBorder(KJ.softBlueMid.opacity(0.6), lineWidth: 1))
                 .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )
     }
@@ -205,7 +204,7 @@ private struct AuthTabs: View {
             tab(register: true, key: "auth_register_tab")
         }
         .padding(4)
-        .kjGlass(cornerRadius: 32)
+        .kjGlass(cornerRadius: KJ.Radius.button)
     }
 
     private func tab(register isRegister: Bool, key: String) -> some View {
@@ -272,7 +271,7 @@ private struct RoleChoice: View {
             .padding(.horizontal, 10)
             .frame(height: 76)
             .kjGlass()
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(selected ? KJ.blue : .clear, lineWidth: 2))
+            .overlay(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous).strokeBorder(selected ? KJ.blue : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
     }
@@ -291,7 +290,7 @@ private struct SocialButton: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 54)
-            .kjGlass(cornerRadius: 27)
+            .kjGlass(cornerRadius: KJ.Radius.control)
         }
         .buttonStyle(.plain)
     }

@@ -110,7 +110,7 @@ export default function Notifications() {
       )}
       <div className="space-y-3">
         {history.data?.map((b) => (
-          <div key={b.id} className="rounded-2xl border bg-card p-4 text-sm">
+          <div key={b.id} className="rounded-xl border bg-card p-4 text-sm">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold">{b.title}</span>
               <Pill tone={b.kind === "promo" ? "bordeaux" : "blue"}>{kindLabel(b.kind)}</Pill>

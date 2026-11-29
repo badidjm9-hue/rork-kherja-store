@@ -83,7 +83,7 @@ struct PassengerHomeView: View {
 
             RideMapView(points: mapPoints)
                 .frame(height: 210)
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous))
                 .overlay(alignment: .bottomTrailing) {
                     Button {
                         pickingFor = .pickup

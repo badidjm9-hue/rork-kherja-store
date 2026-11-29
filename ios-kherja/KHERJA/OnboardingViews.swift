@@ -99,13 +99,13 @@ private struct LanguageCard: View {
             }
             .padding(18)
             .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(.white)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                             .strokeBorder(selected ? KJ.blue : .clear, lineWidth: 2)
                     )
-                    .shadow(color: Color(hex: 0x075BFF).opacity(selected ? 0.18 : 0.08), radius: 16, x: 0, y: 8)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
         }
         .buttonStyle(.plain)
@@ -236,13 +236,13 @@ private struct RoleCard: View {
             }
             .padding(18)
             .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(.white)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                             .strokeBorder(selected ? KJ.blue : .clear, lineWidth: 2)
                     )
-                    .shadow(color: Color(hex: 0x075BFF).opacity(selected ? 0.18 : 0.08), radius: 16, x: 0, y: 8)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
         }
         .buttonStyle(.plain)

@@ -90,7 +90,7 @@ export default function Vehicles() {
       )}
       <div className="space-y-3">
         {rows.map((v) => (
-          <div key={v.id} className="rounded-2xl border bg-card p-4 text-sm">
+          <div key={v.id} className="rounded-xl border bg-card p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-base font-bold">{v.make} {v.model}{v.year ? ` · ${v.year}` : ""}</span>

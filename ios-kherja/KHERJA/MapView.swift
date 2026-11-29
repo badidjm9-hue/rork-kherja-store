@@ -42,7 +42,7 @@ struct RideMapView: UIViewRepresentable {
         map.delegate = context.coordinator
         map.showsUserLocation = showUserLocation
         map.showsBuildings = true
-        map.pointOfInterestFilter = .includingAll
+        map.pointOfInterestFilter = MKPointOfInterestFilter(including: KJMapStyle.poiCategories)
         map.tintColor = KJ.blue.uiColor
         map.isRotateEnabled = false
         // Start on Algiers instead of the world view before GPS permission resolves.
@@ -54,7 +54,7 @@ struct RideMapView: UIViewRepresentable {
             animated: false
         )
         let config = MKStandardMapConfiguration(emphasisStyle: .muted)
-        config.pointOfInterestFilter = .includingAll
+        config.pointOfInterestFilter = MKPointOfInterestFilter(including: KJMapStyle.poiCategories)
         map.preferredConfiguration = config
 
         if pickMode {
@@ -224,4 +224,12 @@ final class PointAnnotation: MKPointAnnotation {
 
 extension Color {
     var uiColor: UIColor { UIColor(self) }
+}
+
+
+/// Consistent map visual language: muted base map, only functional POIs, royal-blue routes.
+enum KJMapStyle {
+    static let poiCategories: [MKPointOfInterestCategory] = [
+        .airport, .hospital, .pharmacy, .publicTransport, .gasStation, .police,
+    ]
 }

@@ -148,7 +148,7 @@ export default function Pricing() {
       {scheduled.length > 0 && (
         <div className="mb-5 space-y-2">
           {scheduled.map((s) => (
-            <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/25 bg-accent px-4 py-3 text-sm">
+            <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-accent px-4 py-3 text-sm">
               <div className="flex items-center gap-3">
                 <CalendarClock className="h-5 w-5 text-primary" />
                 <div>

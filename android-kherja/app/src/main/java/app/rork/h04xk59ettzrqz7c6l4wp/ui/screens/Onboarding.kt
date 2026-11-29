@@ -256,9 +256,9 @@ private fun RoleStep(state: AppState, onBack: () -> Unit, onNext: () -> Unit) {
 private fun RoleCard(modifier: Modifier, title: String, icon: ImageVector, image: Int, selected: Boolean, onClick: () -> Unit) {
     val scale by animateFloatAsState(if (selected) 1f else 0.96f, label = "role")
     Column(
-        modifier.scale(scale).clip(RoundedCornerShape(24.dp))
+        modifier.scale(scale).clip(RoundedCornerShape(KJ.radiusSheet))
             .background(if (selected) Brush.verticalGradient(listOf(KJ.blueLight, KJ.blueDeep)) else Brush.verticalGradient(listOf(Color.White, Color.White)))
-            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(24.dp))
+            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(KJ.radiusSheet))
             .clickable(onClick = onClick).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -483,7 +483,7 @@ struct DriverRequestCard: View {
             }
             .padding(16)
             .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(.white)
                     .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )

@@ -105,7 +105,7 @@ struct WalletView: View {
         }
         .padding(20)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: KJ.Radius.sheet, style: .continuous)
                 .fill(KJ.buttonGradient)
                 .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )

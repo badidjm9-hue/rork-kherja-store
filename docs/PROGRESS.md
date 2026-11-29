@@ -322,3 +322,9 @@ Known limits
 - Flat royal-blue buttons (52 pt, radius 16, no glossy gradient / colored glow), cards radius 18 with a soft ink shadow, bottom sheets radius 24 / lighter shadow, saturated corner circles replaced by a pale-blue atmospheric wash, 13 hand-written blue iOS shadows moved to the token.
 - Palette, KJ logo, characters/car and Welcome animation untouched.
 - NOT done / not verified: no iOS or Android build was possible here (no Xcode / Android SDK); visual result never seen on a device. Reference's soft-3D illustrations (food, parcel, empty states, Algerian architecture), map restyling, per-screen layout alignment and Arabic/French/English visual QA remain open.
+
+### Phase 2 (screen migration), step A
+- Removed glassmorphism (blur material) from iOS/Android auth surfaces → solid white + hairline + soft shadow; radii >= 22 on cards/sheets/buttons moved to tokens (iOS 29 files incl. Android/Admin); Admin `rounded-2xl`→`rounded-xl`, dialog/sheet `shadow-lg`→`shadow-md`; avatar gradient removed.
+- Maps: iOS muted base + functional POIs only (`KJMapStyle`); Android OSM tiles desaturated via colour filter; Admin switched to CARTO `light_all` tiles. Routes remain royal blue.
+- Asset gap list: `docs/DESIGN_ASSETS_NEEDED.md`.
+- Verified: Admin tsc/vitest/build/lint (see commit). NOT verified: iOS/Android compile and visuals (no toolchain); AR/FR/EN visual QA needs a device.

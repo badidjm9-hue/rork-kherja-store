@@ -112,7 +112,7 @@ export default function Support() {
             {(sos.data ?? []).map((a) => {
               const st = SOS_STATUS[a.status] ?? SOS_STATUS.open;
               return (
-                <div key={a.id} className="rounded-2xl border bg-card p-4 text-sm">
+                <div key={a.id} className="rounded-xl border bg-card p-4 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Pill tone={st.tone}>{t(st.fr, st.ar)}</Pill>
                     <span className="text-xs text-muted-foreground">{date(a.created_at)}</span>
@@ -166,7 +166,7 @@ export default function Support() {
               const st = TICKET_STATUS[x.status] ?? TICKET_STATUS.open;
               const cat = CATEGORY[x.category] ?? CATEGORY.other;
               return (
-                <div key={x.id} className="rounded-2xl border bg-card p-4 text-sm">
+                <div key={x.id} className="rounded-xl border bg-card p-4 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Pill tone={st.tone}>{t(st.fr, st.ar)}</Pill>

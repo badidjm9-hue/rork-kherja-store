@@ -404,7 +404,7 @@ private fun RequestCard(state: AppState, req: RideRequest, myOffer: Offer?, me: 
     val ok = req.estimatedFare == null || req.proposedFare >= req.estimatedFare
     val interaction = remember { MutableInteractionSource() }
     KJCard(
-        Modifier.fillMaxWidth().kjPressable(interaction).clip(RoundedCornerShape(22.dp))
+        Modifier.fillMaxWidth().kjPressable(interaction).clip(RoundedCornerShape(KJ.radiusCard))
             .clickable(interaction, androidx.compose.material3.ripple(), onClick = onClick),
         padding = 16.dp,
     ) {
@@ -605,7 +605,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
                     value = draft, onValueChange = { draft = it.take(500) },
                     placeholder = { Text(state.l("write_message")) },
                     singleLine = true,
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(KJ.radiusSheet),
                     colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Color.White, focusedContainerColor = Color.White, unfocusedBorderColor = Color.Transparent),
                     modifier = Modifier.weight(1f),
                 )
