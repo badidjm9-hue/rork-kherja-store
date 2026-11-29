@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Tone } from "@/lib/labels";
+import { ERROR_COPY, errorKind } from "@/lib/errors";
 import { useI18n } from "@/lib/i18n";
 import {
   Dialog,
@@ -117,11 +119,37 @@ export function LoadingBlock() {
 
 export function ErrorBlock({ error }: { error: unknown }) {
   const { t } = useI18n();
+  const queryClient = useQueryClient();
+  const [retrying, setRetrying] = useState(false);
   const msg = error instanceof Error ? error.message : String(error);
+  const kind = errorKind(error, typeof navigator === "undefined" || navigator.onLine);
+  const [titleFr, titleAr, adviceFr, adviceAr] = ERROR_COPY[kind];
+  // A plain string is a message written by the page itself: there is no request to repeat.
+  const canRetry = typeof error !== "string" && kind !== "forbidden" && kind !== "session";
   return (
-    <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-      <p className="font-semibold">{t("Impossible de charger les données", "تعذر تحميل البيانات")}</p>
-      <p className="mt-1 opacity-80">{msg}</p>
+    <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+      <p className="font-semibold">{t(titleFr, titleAr)}</p>
+      {typeof error !== "string" && <p className="mt-1">{t(adviceFr, adviceAr)}</p>}
+      <p className="mt-1 break-words text-xs opacity-70" dir="auto">{msg}</p>
+      {canRetry && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-3"
+          disabled={retrying}
+          onClick={async () => {
+            setRetrying(true);
+            try {
+              await queryClient.refetchQueries({ predicate: (query) => query.state.status === "error" });
+            } finally {
+              setRetrying(false);
+            }
+          }}
+        >
+          {retrying && <Loader2 className="h-4 w-4 animate-spin" />}
+          {t("Réessayer", "إعادة المحاولة")}
+        </Button>
+      )}
     </div>
   );
 }

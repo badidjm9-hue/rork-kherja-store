@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { toast } from "sonner";
 import { NavLink, Outlet } from "react-router-dom";
 import {
@@ -204,10 +204,32 @@ export default function Layout() {
         </SheetContent>
       </Sheet>
       <main className="lg:ps-64">
+        <OfflineBanner />
         <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
           <Outlet />
         </div>
       </main>
+    </div>
+  );
+}
+
+function subscribeOnline(onChange: () => void) {
+  window.addEventListener("online", onChange);
+  window.addEventListener("offline", onChange);
+  return () => {
+    window.removeEventListener("online", onChange);
+    window.removeEventListener("offline", onChange);
+  };
+}
+
+/** Stays visible while the browser reports no connection; data on screen may be out of date. */
+function OfflineBanner() {
+  const { t } = useI18n();
+  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+  if (online) return null;
+  return (
+    <div role="status" className="bg-warning-soft px-4 py-2 text-center text-sm font-semibold text-foreground">
+      {t("Hors ligne : les données affichées peuvent ne plus être à jour.", "غير متصل: قد تكون البيانات المعروضة قديمة.")}
     </div>
   );
 }
