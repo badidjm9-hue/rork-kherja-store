@@ -13,6 +13,7 @@ struct HistoryView: View {
     @State private var rides: [Ride] = []
     @State private var filter = "all"
     @State private var loading = true
+    @State private var loadError: String?
     @State private var selectedRide: Ride?
 
     private var isDriver: Bool { store.role == "driver" }
@@ -47,6 +48,12 @@ struct HistoryView: View {
 
             filterBar
 
+            if let loadError, !rides.isEmpty {
+                KJErrorBanner(message: loadError, retryLabel: store.l("retry")) { Task { await load() } }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+            }
+
             if loading {
                 ScrollView {
                     SkeletonList(count: 4)
@@ -54,6 +61,12 @@ struct HistoryView: View {
                         .padding(.top, 8)
                 }
                 .scrollDisabled(true)
+            } else if let loadError, rides.isEmpty {
+                KJErrorState(title: store.l("load_failed"), message: loadError, retryLabel: store.l("retry")) {
+                    loading = true
+                    Task { await load() }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if filtered.isEmpty {
                 KJEmptyState(icon: "clock.badge.questionmark", title: store.l("no_trips"), hint: store.l("no_trips_hint"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -115,8 +128,10 @@ struct HistoryView: View {
         guard let userId = store.session.userId else { return }
         do {
             rides = try await SupabaseService.shared.myRides(userId: userId, driver: isDriver)
+            loadError = nil
         } catch {
             print("KHERJA history error: \(error)")
+            loadError = store.serverErrorMessage(error)
         }
         loading = false
     }

@@ -138,8 +138,13 @@ struct SavedPlacesView: View {
             ExtrasHeader(title: store.l("places_title"), subtitle: store.l("places_subtitle")) { dismiss() }
             ScrollView {
                 VStack(spacing: 12) {
-                    ErrorLine(text: error)
-                    if places == nil {
+                    ErrorLine(text: places == nil ? nil : error)
+                    if places == nil, let message = error {
+                        KJErrorState(title: store.l("load_failed"), message: message, retryLabel: store.l("retry")) {
+                            error = nil
+                            Task { await load() }
+                        }
+                    } else if places == nil {
                         SkeletonList(count: 3).padding(.top, 8)
                     } else if places?.isEmpty == true {
                         ExtrasEmpty(icon: "mappin.slash", title: store.l("place_none"), hint: store.l("place_none_hint"))
@@ -183,7 +188,7 @@ struct SavedPlacesView: View {
 
     private func load() async {
         do { places = try await SupabaseService.shared.savedPlaces(); error = nil }
-        catch { self.error = store.serverErrorMessage(error); if places == nil { places = [] } }
+        catch { self.error = store.serverErrorMessage(error) }
     }
 
     private func remove(_ p: SavedPlace) async {
@@ -301,7 +306,7 @@ struct NotificationsView: View {
             ExtrasHeader(title: store.l("notif_title"), subtitle: store.l("notif_subtitle")) { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    ErrorLine(text: error)
+                    ErrorLine(text: items == nil ? nil : error)
                     Text(store.l("notif_prefs")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                     VStack(spacing: 12) {
                         Toggle(isOn: Binding(get: { prefs.rides }, set: { var n = prefs; n.rides = $0; savePrefs(n) })) {
@@ -323,7 +328,12 @@ struct NotificationsView: View {
                     }
                     .padding(.top, 8)
 
-                    if items == nil {
+                    if items == nil, let message = error {
+                        KJErrorState(title: store.l("load_failed"), message: message, retryLabel: store.l("retry")) {
+                            error = nil
+                            Task { await load() }
+                        }
+                    } else if items == nil {
                         SkeletonList(count: 4).padding(.top, 8)
                     } else if items?.isEmpty == true {
                         ExtrasEmpty(icon: "bell.slash", title: store.l("notif_none"), hint: store.l("notif_none_hint"))
@@ -368,7 +378,7 @@ struct NotificationsView: View {
 
     private func load() async {
         do { items = try await SupabaseService.shared.notifications(); error = nil }
-        catch { self.error = store.serverErrorMessage(error); if items == nil { items = [] } }
+        catch { self.error = store.serverErrorMessage(error) }
     }
     private func read(_ n: AppNotification) async { try? await SupabaseService.shared.markNotificationRead(id: n.id); await load() }
     private func markAll() async {
@@ -404,8 +414,13 @@ struct VehiclesView: View {
             ExtrasHeader(title: store.l("vehicles_title"), subtitle: store.l("vehicles_subtitle")) { dismiss() }
             ScrollView {
                 VStack(spacing: 12) {
-                    ErrorLine(text: error)
-                    if items == nil {
+                    ErrorLine(text: items == nil ? nil : error)
+                    if items == nil, let message = error {
+                        KJErrorState(title: store.l("load_failed"), message: message, retryLabel: store.l("retry")) {
+                            error = nil
+                            Task { await load() }
+                        }
+                    } else if items == nil {
                         SkeletonList(count: 3).padding(.top, 8)
                     } else if items?.isEmpty == true {
                         ExtrasEmpty(icon: "car", title: store.l("veh_none"), hint: store.l("veh_none_hint"))
@@ -466,7 +481,7 @@ struct VehiclesView: View {
     private func load() async {
         guard let uid = store.session.userId else { return }
         do { items = try await SupabaseService.shared.myVehicles(driverId: uid); error = nil }
-        catch { self.error = store.serverErrorMessage(error); if items == nil { items = [] } }
+        catch { self.error = store.serverErrorMessage(error) }
     }
     private func makePrimary(_ v: Vehicle) async {
         do { try await SupabaseService.shared.setPrimaryVehicle(id: v.id); await store.refreshProfile() } catch { self.error = store.serverErrorMessage(error) }

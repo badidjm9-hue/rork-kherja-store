@@ -83,7 +83,7 @@ struct RootView: View {
                 PassengerMainView()
             }
         }
-        .alert(store.l("delete_account"), isPresented: Binding(
+        .alert("KHERJA", isPresented: Binding(
             get: { store.accountNotice != nil },
             set: { if !$0 { store.accountNotice = nil } }
         )) {

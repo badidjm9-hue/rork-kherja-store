@@ -45,6 +45,10 @@ final class AppState: ObservableObject {
         if let ride = UserDefaults.standard.string(forKey: Self.rideKey) {
             activeRideId = UUID(uuidString: ride)
         }
+        session.onExpired = { [weak self] in
+            guard let self else { return }
+            self.accountNotice = self.l("err_session")
+        }
     }
 
     // MARK: Localized strings
@@ -55,7 +59,7 @@ final class AppState: ObservableObject {
 
     /// Localized text for an error raised by a server RPC.
     func serverErrorMessage(_ error: Error) -> String {
-        l(L10n.serverErrorKey("\(error)" + " " + error.localizedDescription))
+        l(KJErrorKeys.classify(error, businessKey: L10n.serverErrorKey("\(error)" + " " + error.localizedDescription)))
     }
 
     // MARK: Setters (explicit, persisted)

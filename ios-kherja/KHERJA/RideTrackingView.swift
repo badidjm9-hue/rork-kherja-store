@@ -31,6 +31,12 @@ struct RideTrackingView: View {
                         if ride.status == "completed" {
                             completedView(ride)
                                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                        } else if ride.status == "cancelled" {
+                            VStack(spacing: 12) {
+                                KJEmptyState(icon: "xmark.circle", title: store.l("ride_cancelled"))
+                                Button(store.l("back_home")) { store.setActiveRide(nil) }
+                                    .buttonStyle(KJButtonStyle())
+                            }
                         } else {
                             activeView(ride)
                                 .transition(.opacity)
@@ -42,8 +48,15 @@ struct RideTrackingView: View {
             } else if loading {
                 ProgressView().tint(KJ.blue).scaleEffect(1.3)
             } else {
-                Text(store.l("error_generic"))
-                    .foregroundStyle(KJ.muted)
+                VStack(spacing: 12) {
+                    KJErrorState(title: store.l("load_failed"), message: store.l("error_generic"), retryLabel: store.l("retry")) {
+                        loading = true
+                        Task { await refresh() }
+                    }
+                    Button(store.l("back_home")) { store.setActiveRide(nil) }
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(KJ.blue)
+                }
             }
         }
         .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.88), value: ride?.status)
@@ -337,6 +350,7 @@ struct RideTrackingView: View {
         case "arrived": return store.l("status_arrived")
         case "started": return store.l("status_started")
         case "completed": return store.l("status_completed")
+        case "cancelled": return store.l("ride_cancelled")
         default: return status
         }
     }
@@ -369,6 +383,7 @@ struct RideTrackingView: View {
             loading = false
             if let fetched {
                 driver = try await SupabaseService.shared.profile(id: fetched.driverId)
+                if fetched.status == "cancelled" { pollTimer?.invalidate() }
                 if fetched.status == "completed" {
                     pollTimer?.invalidate()
                     finished = true
@@ -395,6 +410,7 @@ struct RatingSheet: View {
     @State private var comment = ""
     @State private var submitting = false
     @State private var submitted = false
+    @State private var submitError: String?
 
     var body: some View {
         VStack(spacing: 20) {
@@ -434,6 +450,11 @@ struct RatingSheet: View {
                     .foregroundStyle(KJ.success)
             }
 
+            if let submitError {
+                KJErrorBanner(message: submitError)
+                    .padding(.horizontal, 20)
+            }
+
             Button {
                 submit()
             } label: {
@@ -458,8 +479,17 @@ struct RatingSheet: View {
         guard let ride else { return }
         submitting = true
         Task {
-            try? await SupabaseService.shared.submitRating(rideId: ride.id, stars: stars, comment: comment.isEmpty ? nil : comment)
+            do {
+                try await SupabaseService.shared.submitRating(rideId: ride.id, stars: stars, comment: comment.isEmpty ? nil : comment)
+            } catch {
+                await MainActor.run {
+                    submitError = store.serverErrorMessage(error)
+                    submitting = false
+                }
+                return
+            }
             await MainActor.run {
+                submitError = nil
                 submitted = true
                 submitting = false
             }

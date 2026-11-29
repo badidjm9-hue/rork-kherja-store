@@ -18,6 +18,15 @@ enum AppLanguage: String, Codable, CaseIterable {
 
 struct L10n {
     static let fr: [String: String] = [
+        "moto": "Moto",
+        "car": "Voiture",
+        "err_timeout": "Le serveur met trop de temps à répondre. Vérifiez l’état puis réessayez.",
+        "err_server": "Le service est momentanément indisponible. Réessayez dans quelques instants.",
+        "err_upload_too_large": "Fichier trop volumineux. Choisissez un fichier plus petit.",
+        "load_failed": "Impossible de charger",
+        "delivery_no_results": "Aucune adresse trouvée. Essayez une autre recherche.",
+        "delivery_last": "Dernière demande",
+        "ride_cancelled": "Course annulée",
         // Onboarding
         "app_tagline_ar": "طريقك، ببساطة... وانطلاق بكل ثقة.",
         "app_tagline": "Votre trajet, votre prix... en toute simplicité.",
@@ -305,6 +314,15 @@ struct L10n {
     ]
 
     static let ar: [String: String] = [
+        "moto": "دراجة نارية",
+        "car": "سيارة",
+        "err_timeout": "تأخر الخادم في الرد. تحقق من الحالة ثم أعد المحاولة.",
+        "err_server": "الخدمة غير متاحة مؤقتاً. أعد المحاولة بعد قليل.",
+        "err_upload_too_large": "الملف كبير جداً. اختر ملفاً أصغر.",
+        "load_failed": "تعذر التحميل",
+        "delivery_no_results": "لم يتم العثور على عنوان. جرّب بحثاً آخر.",
+        "delivery_last": "آخر طلب",
+        "ride_cancelled": "تم إلغاء الرحلة",
         "app_tagline": "طريقك، بثمنك... وانطلاق بكل ثقة.",
         "loading": "جاري التحميل...",
         "welcome_translation": "",

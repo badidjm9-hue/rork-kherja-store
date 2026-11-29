@@ -101,6 +101,8 @@ final class SessionManager: ObservableObject {
     @Published var userId: UUID?
 
     private var refreshing: Task<String?, Never>?
+    /// Called when the server rejects the refresh token, so the UI can explain the sign-out.
+    var onExpired: (() -> Void)?
 
     private static let ephemeralKey = "kherja.session_ephemeral"
 
@@ -161,11 +163,21 @@ final class SessionManager: ObservableObject {
         request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY, forHTTPHeaderField: "apikey")
         request.httpBody = try? JSONEncoder().encode(["refresh_token": refreshToken])
         do {
-            let (data, _) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            // A server outage is not an expired session: stay signed in and let the caller retry.
+            if let http = response as? HTTPURLResponse, http.statusCode >= 500 || http.statusCode == 429 {
+                if let token = TokenStore.accessToken, let exp = TokenStore.expiry(of: token), exp > Date() {
+                    return token
+                }
+                return nil
+            }
             guard let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let access = obj["access_token"] as? String,
                   let refresh = obj["refresh_token"] as? String else {
-                await MainActor.run { signOut() }
+                await MainActor.run {
+                    signOut()
+                    onExpired?()
+                }
                 return nil
             }
             TokenStore.saveSession(access: access, refresh: refresh)

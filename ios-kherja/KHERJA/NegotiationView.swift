@@ -98,6 +98,8 @@ struct NegotiationView: View {
         }
         .alert(store.l("error_generic"), isPresented: .constant(errorText != nil)) {
             Button(store.l("ok"), role: .cancel) { errorText = nil }
+        } message: {
+            Text(errorText ?? "")
         }
     }
 
@@ -280,7 +282,6 @@ struct NegotiationView: View {
                     messages = fetchedMessages
                 }
             }
-            errorText = nil
         } catch {
             print("KHERJA negotiation poll error: \(error)")
         }
@@ -292,7 +293,14 @@ struct NegotiationView: View {
         guard !body.isEmpty, let senderId = store.session.userId else { return }
         draft = ""
         Task {
-            try? await SupabaseService.shared.sendMessage(requestId: request.id, senderId: senderId, body: body)
+            do {
+                try await SupabaseService.shared.sendMessage(requestId: request.id, senderId: senderId, body: body)
+            } catch {
+                // Give the text back so the user can resend it.
+                if text == nil { draft = body }
+                errorText = store.serverErrorMessage(error)
+                return
+            }
             await poll()
         }
     }
@@ -303,7 +311,12 @@ struct NegotiationView: View {
         let price = max(50, (bestOffer?.price ?? request.proposedFare) - 50)
         guard let senderId = store.session.userId else { return }
         Task {
-            try? await SupabaseService.shared.sendMessage(requestId: request.id, senderId: senderId, body: "\(store.l("propose")) \(KJFormat.dzd(price))")
+            do {
+                try await SupabaseService.shared.sendMessage(requestId: request.id, senderId: senderId, body: "\(store.l("propose")) \(KJFormat.dzd(price))")
+            } catch {
+                errorText = store.serverErrorMessage(error)
+                return
+            }
             await poll()
         }
     }
@@ -323,7 +336,7 @@ struct NegotiationView: View {
                 await MainActor.run {
                     acceptingOfferId = nil
                     KJHaptics.error()
-                    errorText = store.l("error_generic")
+                    errorText = store.serverErrorMessage(error)
                 }
             }
         }

@@ -36,6 +36,8 @@ struct DeliveryView: View {
     @State private var loading = true
     @State private var errorText: String?
     @State private var infoText: String?
+    @State private var loadError: String?
+    @State private var quoteFailed = false
 
     private var isDriver: Bool { store.role == "driver" }
     private var activeOrder: DeliveryOrder? {
@@ -58,15 +60,31 @@ struct DeliveryView: View {
                 if let errorText {
                     Text(errorText).font(.system(size: 13, weight: .semibold)).foregroundStyle(KJ.danger)
                 }
+                if let loadError, !loading {
+                    KJErrorBanner(message: loadError, retryLabel: store.l("retry")) { Task { await refresh() } }
+                }
                 if let infoText {
                     Text(infoText).font(.system(size: 13, weight: .semibold)).foregroundStyle(KJ.success)
                 }
 
-                if isDriver {
+                if loading, let loadError {
+                    KJErrorState(title: store.l("load_failed"), message: loadError, retryLabel: store.l("retry")) {
+                        Task { await refresh() }
+                    }
+                } else if isDriver {
                     driverContent
                 } else if let activeOrder {
                     orderCard(activeOrder, passenger: true)
                 } else {
+                    if let last = orders.first, ["cancelled", "expired"].contains(last.status) {
+                        // The outcome of the previous request is never silent.
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(store.l("delivery_last")).font(.system(size: 13)).foregroundStyle(KJ.muted)
+                            Text(store.l("delivery_status_\(last.status)")).font(.system(size: 15, weight: .bold)).foregroundStyle(KJ.danger)
+                            Text("\(last.pickupLabel) → \(last.destLabel)").font(.system(size: 14)).foregroundStyle(KJ.ink)
+                        }
+                        .padding(16).frame(maxWidth: .infinity, alignment: .leading).kjCard()
+                    }
                     passengerForm
                 }
             }
@@ -148,8 +166,8 @@ struct DeliveryView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(store.l("delivery_vehicle")).font(.system(size: 14, weight: .bold)).foregroundStyle(KJ.ink)
                 Picker(store.l("delivery_vehicle"), selection: $vehicle) {
-                    Text("Moto").tag("moto")
-                    Text("Voiture").tag("car")
+                    Text(store.l("moto")).tag("moto")
+                    Text(store.l("car")).tag("car")
                 }
                 .pickerStyle(.segmented)
                 Text(store.l("delivery_cash_only"))
@@ -157,6 +175,8 @@ struct DeliveryView: View {
                 if let quote {
                     Text("\(store.l("delivery_fee")): \(quote.deliveryFee) DZD")
                         .font(.system(size: 21, weight: .bold)).foregroundStyle(KJ.blue)
+                } else if quoteFailed {
+                    KJErrorBanner(message: store.l("quote_error"), retryLabel: store.l("retry")) { Task { await updateQuote() } }
                 } else {
                     Text(store.l("computing_price")).font(.system(size: 13, weight: .medium)).foregroundStyle(KJ.muted)
                 }
@@ -243,11 +263,12 @@ struct DeliveryView: View {
             } else {
                 openOrders = []
             }
-            errorText = nil
+            loadError = nil
+            loading = false
         } catch {
-            errorText = store.l("error_generic")
+            // Keep the last known orders; an active delivery must not disappear offline.
+            loadError = store.serverErrorMessage(error)
         }
-        loading = false
     }
 
     private func searchDestination() async {
@@ -269,14 +290,16 @@ struct DeliveryView: View {
                     coordinate: item.placemark.coordinate
                 )
             }
+            if suggestions.isEmpty { errorText = store.l("delivery_no_results") }
         } catch {
-            errorText = store.l("error_generic")
+            errorText = store.serverErrorMessage(error)
         }
         busy = false
     }
 
     private func updateQuote() async {
-        guard let pickup, let destination else { quote = nil; return }
+        guard let pickup, let destination else { quote = nil; quoteFailed = false; return }
+        quoteFailed = false
         do {
             let km = Geo.roadDistanceKm(from: pickup.coordinate, to: destination.coordinate)
             quote = try await SupabaseService.shared.quoteDelivery(
@@ -286,7 +309,7 @@ struct DeliveryView: View {
             )
         } catch {
             quote = nil
-            errorText = store.l("quote_error")
+            quoteFailed = true
         }
     }
 
@@ -314,35 +337,38 @@ struct DeliveryView: View {
             senderNote = ""
             await refresh()
         } catch {
-            errorText = store.l("error_generic")
+            errorText = store.serverErrorMessage(error)
         }
         busy = false
     }
 
     private func claim(_ order: DeliveryOrder) async {
         busy = true
+        errorText = nil
         do {
             try await SupabaseService.shared.claimDeliveryOrder(order.id)
             await refresh()
-        } catch { errorText = store.l("error_generic") }
+        } catch { errorText = store.serverErrorMessage(error) }
         busy = false
     }
 
     private func updateStatus(_ order: DeliveryOrder, to status: String) async {
         busy = true
+        errorText = nil
         do {
             try await SupabaseService.shared.updateDeliveryStatus(order.id, status: status)
             await refresh()
-        } catch { errorText = store.l("error_generic") }
+        } catch { errorText = store.serverErrorMessage(error) }
         busy = false
     }
 
     private func cancel(_ order: DeliveryOrder) async {
         busy = true
+        errorText = nil
         do {
             try await SupabaseService.shared.cancelDeliveryOrder(order.id)
             await refresh()
-        } catch { errorText = store.l("error_generic") }
+        } catch { errorText = store.serverErrorMessage(error) }
         busy = false
     }
 }

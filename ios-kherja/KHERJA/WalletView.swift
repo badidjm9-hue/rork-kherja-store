@@ -15,6 +15,8 @@ struct WalletView: View {
 
     private var isDriver: Bool { store.role == "driver" }
 
+    @State private var loadError: String?
+
     private var balance: Int {
         transactions.reduce(0) { $0 + $1.amount }
     }
@@ -42,14 +44,19 @@ struct WalletView: View {
                         Spacer()
                     }
 
+                    if let loadError, !transactions.isEmpty {
+                        KJErrorBanner(message: loadError, retryLabel: store.l("retry")) { Task { await load() } }
+                    }
+
                     if loading {
                         SkeletonList(count: 3)
+                    } else if let loadError, transactions.isEmpty {
+                        KJErrorState(title: store.l("load_failed"), message: loadError, retryLabel: store.l("retry")) {
+                            loading = true
+                            Task { await load() }
+                        }
                     } else if transactions.isEmpty {
-                        Text(store.l("no_transactions"))
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(KJ.muted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 26)
+                        KJEmptyState(icon: "wallet.bifold", title: store.l("no_transactions"))
                     } else {
                         VStack(spacing: 10) {
                             ForEach(Array(transactions.enumerated()), id: \.element.id) { index, t in
@@ -91,7 +98,7 @@ struct WalletView: View {
                 Text(store.l("current_balance"))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.85))
-                Text("\(isDriver ? "+" : "")\(KJFormat.dzd(abs(balance)))")
+                Text(loading || (loadError != nil && transactions.isEmpty) ? "—" : "\(isDriver ? "+" : "")\(KJFormat.dzd(abs(balance)))")
                     .font(.system(size: 30, weight: .bold))
                     .foregroundStyle(.white)
             }
@@ -115,8 +122,10 @@ struct WalletView: View {
         guard let userId = store.session.userId else { return }
         do {
             transactions = try await SupabaseService.shared.myTransactions(userId: userId)
+            loadError = nil
         } catch {
             print("KHERJA wallet error: \(error)")
+            loadError = store.serverErrorMessage(error)
         }
         loading = false
     }

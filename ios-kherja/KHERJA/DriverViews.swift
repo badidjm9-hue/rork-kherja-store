@@ -196,6 +196,7 @@ struct DriverHomeView: View {
     @State private var requests: [RequestWithPassenger] = []
     @State private var online = false
     @State private var loading = true
+    @State private var feedError: String?
     @State private var selectedRequest: RequestWithPassenger?
     @State private var presenceTimer: Timer?
     @State private var feedTimer: Timer?
@@ -266,6 +267,12 @@ struct DriverHomeView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 10)
 
+            if let feedError, online, !requests.isEmpty {
+                KJErrorBanner(message: feedError, retryLabel: store.l("retry")) { Task { await refreshFeed() } }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 8)
+            }
+
             if !online {
                 KJEmptyState(icon: "power", title: store.l("go_online_first"))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -273,6 +280,12 @@ struct DriverHomeView: View {
                 Spacer()
                 ProgressView().tint(KJ.blue).scaleEffect(1.2)
                 Spacer()
+            } else if let feedError, requests.isEmpty {
+                KJErrorState(title: store.l("load_failed"), message: feedError, retryLabel: store.l("retry")) {
+                    loading = true
+                    Task { await refreshFeed() }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if requests.isEmpty {
                 KJEmptyState(icon: "tray", title: store.l("no_requests"), hint: store.l("no_requests_hint"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -359,8 +372,10 @@ struct DriverHomeView: View {
         do {
             await SupabaseService.shared.expireStaleRequests()
             requests = try await SupabaseService.shared.openRequests()
+            feedError = nil
         } catch {
             print("KHERJA feed error: \(error)")
+            feedError = store.serverErrorMessage(error)
         }
         loading = false
     }
