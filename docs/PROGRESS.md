@@ -338,3 +338,23 @@ Known limits
 - Loading states: remaining list spinners/pulsing dots replaced by skeletons (iOS Extras places; Android Extras places/vehicles/rides, Driver feed; Admin `LoadingBlock` now skeleton rows). Negotiation "searching for driver" dots and button spinners intentionally kept.
 - Admin audit: every page has loading/error/empty handling (Drivers/Passengers via shared `PeopleTable`).
 - Checks: Admin tsc OK, vitest 12/12, build OK, lint 0 errors / 12 warnings. iOS/Android not compiled (no toolchain); AR/FR/EN device QA still open.
+
+## Phase 3 — error states and consistency (2026-11-29, from 970a3b8)
+
+Done
+- Cause-specific errors and retry states on Android, iOS and Admin; see `docs/ERROR_STATES.md`.
+- Delivery screens: failed refresh keeps the last orders, quote retry, cancelled/expired outcome, localisation. Android no longer makes unguarded order reloads after actions.
+- iOS: cancelled ride state; chat and rating failures no longer swallowed; server outage no longer signs the user out.
+- Radius tokens, bold weights, Material shapes, shared iOS form field.
+- Screen inventory: `docs/SCREEN_AUDIT.md`. Asset registry: `docs/DESIGN_ASSETS_NEEDED.md`.
+- Maps: reviewed in source only (muted base, royal-blue route, blue pickup, burgundy destination already in place); unchanged. Colour/marker parity on iOS was not verified visually.
+
+Checks run
+- Android `ErrorKeys` unit tests: 9/9 (standalone Kotlin 2.0.21 + JUnit). Kotlin diagnostics show no syntax errors; types are NOT checked (dependencies missing).
+- iOS: bracket balance and fr/ar localisation key check. No Swift compiler.
+- Admin: parse check of all TS/TSX; `errors.test.ts` 4/4 under `bun test`. `tsc` type check, ESLint, vitest suite and vite build NOT run (no node_modules).
+- `auth-otp`: `bun test` 75 pass. Migrations + SQL behaviour suite on a throwaway local Postgres: exit 0.
+
+Open
+- Per-screen visual review against the reference (images not in the repository), dialogs, bottom sheets, navigation bars, RTL/LTR and text overflow.
+- Android and iOS compile, device and simulator tests.
