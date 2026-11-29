@@ -211,7 +211,7 @@ fun RequestScreen(state: AppState, requestId: String) {
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(state.l("proposed_price"), color = KJ.muted, modifier = Modifier.weight(1f))
-                        Text(dzd(req.proposedFare), fontWeight = FontWeight.Black, fontSize = 20.sp, color = KJ.ink)
+                        Text(dzd(req.proposedFare), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = KJ.ink)
                     }
                 }
             }
@@ -354,7 +354,7 @@ private fun OfferCard(state: AppState, offer: Offer, isBest: Boolean, accepting:
                 if (vehicle.isNotBlank()) Text(vehicle + (d?.vehicleColor?.let { " · $it" } ?: ""), color = KJ.muted, fontSize = 12.sp)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(dzd(offer.price), fontWeight = FontWeight.Black, fontSize = 20.sp, color = KJ.ink)
+                Text(dzd(offer.price), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = KJ.ink)
                 if (offer.kind == "counter") Text(state.l("counter_offer"), color = KJ.burgundy, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
@@ -516,7 +516,7 @@ fun RideTrackingScreen(state: AppState, rideId: String) {
                             Text(state.l("cash_on_delivery"), color = KJ.success, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
-                    Text(dzd(r.fare), fontWeight = FontWeight.Black, fontSize = 24.sp, color = KJ.ink)
+                    Text(dzd(r.fare), fontWeight = FontWeight.Bold, fontSize = 24.sp, color = KJ.ink)
                 }
             }
             error?.let {

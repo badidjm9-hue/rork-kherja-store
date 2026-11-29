@@ -68,7 +68,7 @@ struct RideTrackingView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("follow_ride"))
-                        .font(.system(size: 24, weight: .heavy))
+                        .font(.system(size: 24, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(statusLabel(ride.status))
                         .font(.system(size: 15, weight: .bold))
@@ -79,7 +79,7 @@ struct RideTrackingView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 0) {
                     Text(KJFormat.dzd(ride.fare))
-                        .font(.system(size: 26, weight: .heavy))
+                        .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(store.l("agreed_price"))
                         .font(.system(size: 11, weight: .bold))
@@ -110,14 +110,14 @@ struct RideTrackingView: View {
                 .frame(width: 60, height: 60)
                 .overlay(
                     Text(driverInitials)
-                        .font(.system(size: 21, weight: .heavy))
+                        .font(.system(size: 21, weight: .bold))
                         .foregroundStyle(KJ.blue)
                 )
                 .overlay(alignment: .bottomTrailing) {
                     HStack(spacing: 3) {
                         Image(systemName: "star.fill").font(.system(size: 10))
                         Text(String(format: "%.1f", driver?.ratingAvg ?? 5))
-                            .font(.system(size: 12, weight: .heavy))
+                            .font(.system(size: 12, weight: .bold))
                     }
                     .foregroundStyle(.white)
                     .padding(.horizontal, 8)
@@ -128,7 +128,7 @@ struct RideTrackingView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(driver?.name ?? "—")
-                    .font(.system(size: 18, weight: .heavy))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 HStack(spacing: 6) {
                     Image(systemName: ride?.vehicle == .moto ? "motorcycle.fill" : "car.fill")
@@ -140,7 +140,7 @@ struct RideTrackingView: View {
                 }
                 if let plate = driver?.vehiclePlate, !plate.isEmpty {
                     Text(plate)
-                        .font(.system(size: 13, weight: .heavy, design: .monospaced))
+                        .font(.system(size: 13, weight: .bold, design: .monospaced))
                         .foregroundStyle(KJ.ink)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
@@ -179,12 +179,12 @@ struct RideTrackingView: View {
                         .fill(KJ.buttonGradient)
                         .frame(width: 92, height: 92)
                     Image(systemName: "checkmark")
-                        .font(.system(size: 40, weight: .heavy))
+                        .font(.system(size: 40, weight: .bold))
                         .foregroundStyle(.white)
                         .symbolEffect(.bounce, value: ride.status == "completed")
                 }
                 Text(store.l("arrived_destination"))
-                    .font(.system(size: 26, weight: .heavy))
+                    .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(KJ.ink)
                     .multilineTextAlignment(.center)
                 Text(store.l("ride_done"))
@@ -224,12 +224,12 @@ struct RideTrackingView: View {
                 .frame(width: 60, height: 60)
                 .overlay(
                     Text(driverInitials)
-                        .font(.system(size: 21, weight: .heavy))
+                        .font(.system(size: 21, weight: .bold))
                         .foregroundStyle(KJ.blue)
                 )
             VStack(alignment: .leading, spacing: 3) {
                 Text(driver?.name ?? "—")
-                    .font(.system(size: 18, weight: .heavy))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 HStack(spacing: 6) {
                     Image(systemName: ride.vehicle == .moto ? "motorcycle.fill" : "car.fill")
@@ -243,7 +243,7 @@ struct RideTrackingView: View {
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
                 Text(KJFormat.dzd(ride.fare))
-                    .font(.system(size: 26, weight: .heavy))
+                    .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Label(store.l("paid"), systemImage: "checkmark.circle.fill")
                     .font(.system(size: 13, weight: .bold))
@@ -259,7 +259,7 @@ struct RideTrackingView: View {
     private func summaryCard(_ ride: Ride) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(store.l("summary"))
-                .font(.system(size: 18, weight: .heavy))
+                .font(.system(size: 18, weight: .bold))
                 .foregroundStyle(KJ.ink)
 
             HStack(spacing: 10) {
@@ -277,11 +277,11 @@ struct RideTrackingView: View {
             Divider()
             HStack {
                 Text(store.l("total_paid"))
-                    .font(.system(size: 17, weight: .heavy))
+                    .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Spacer()
                 Text(KJFormat.dzd(ride.fare))
-                    .font(.system(size: 22, weight: .heavy))
+                    .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(KJ.blue)
             }
         }
@@ -399,7 +399,7 @@ struct RatingSheet: View {
     var body: some View {
         VStack(spacing: 20) {
             Text(store.l("rate_ride"))
-                .font(.system(size: 22, weight: .heavy))
+                .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .padding(.top, 24)
 

@@ -164,7 +164,7 @@ struct PassengerHomeView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(KJ.muted)
             Text(store.l("where_to"))
-                .font(.system(size: 30, weight: .heavy))
+                .font(.system(size: 30, weight: .bold))
                 .foregroundStyle(KJ.ink)
             Text(store.l("find_driver"))
                 .font(.system(size: 15, weight: .medium))
@@ -270,7 +270,7 @@ struct PassengerHomeView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(KJ.muted)
                         Text(KJFormat.dzd(fare))
-                            .font(.system(size: 34, weight: .heavy))
+                            .font(.system(size: 34, weight: .bold))
                             .foregroundStyle(KJ.ink)
                             .contentTransition(.numericText())
                     }
@@ -355,7 +355,7 @@ struct PassengerHomeView: View {
     private func stepButton(_ symbol: String, enabled: Bool = true, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 16, weight: .heavy))
+                .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(KJ.blue)
                 .frame(width: 44, height: 44)
                 .background(Circle().fill(KJ.softBlue))
@@ -376,7 +376,7 @@ struct PassengerHomeView: View {
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundStyle(KJ.success)
                     Text(store.l("your_request"))
-                        .font(.system(size: 17, weight: .heavy))
+                        .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Spacer()
                 }

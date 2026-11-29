@@ -328,3 +328,8 @@ Known limits
 - Maps: iOS muted base + functional POIs only (`KJMapStyle`); Android OSM tiles desaturated via colour filter; Admin switched to CARTO `light_all` tiles. Routes remain royal blue.
 - Asset gap list: `docs/DESIGN_ASSETS_NEEDED.md`.
 - Verified: Admin tsc/vitest/build/lint (see commit). NOT verified: iOS/Android compile and visuals (no toolchain); AR/FR/EN visual QA needs a device.
+
+### Phase 2, step B
+- Shared `KJEmptyState` (iOS Theme.swift; Android `EmptyState` aligned): 24 pt icon in 64 pt soft circle, semibold title. Used by Driver requests/go-online, History, Extras (places/notifications/vehicles).
+- Oversized icons reduced (driver status 40→32, empty states 40–52→24). Heavy/black font weights → bold on iOS and Android (Splash/Welcome untouched).
+- Still open: per-screen visual QA, loading/error-state coverage audit, AR/FR/EN QA on device, iOS/Android compile (no toolchain here).

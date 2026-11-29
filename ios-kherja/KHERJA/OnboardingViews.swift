@@ -27,7 +27,7 @@ struct LanguageSelectView: View {
                 .padding(.top, 12)
 
             Text(store.l("choose_language"))
-                .font(.system(size: 24, weight: .heavy))
+                .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .padding(.top, 12)
 
@@ -274,7 +274,7 @@ struct PhoneEntryView: View {
             KJLogo(height: 84)
 
             Text(store.l("your_number"))
-                .font(.system(size: 26, weight: .heavy))
+                .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .padding(.top, 26)
 
@@ -382,7 +382,7 @@ struct OtpVerifyView: View {
             KJLogo(height: 76)
 
             Text(store.l("verify_title"))
-                .font(.system(size: 26, weight: .heavy))
+                .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .padding(.top, 24)
 
@@ -399,7 +399,7 @@ struct OtpVerifyView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(KJ.burgundy)
                     Text(devCode)
-                        .font(.system(size: 26, weight: .heavy, design: .monospaced))
+                        .font(.system(size: 26, weight: .bold, design: .monospaced))
                         .foregroundStyle(KJ.burgundy)
                 }
                 .padding(14)
@@ -422,7 +422,7 @@ struct OtpVerifyView: View {
                             }
                             .overlay {
                                 Text(digit)
-                                    .font(.system(size: 25, weight: .heavy, design: .rounded))
+                                    .font(.system(size: 25, weight: .bold, design: .rounded))
                                     .foregroundStyle(KJ.ink)
                                     .contentTransition(.numericText())
                                     .transition(.scale(scale: 0.72).combined(with: .opacity))

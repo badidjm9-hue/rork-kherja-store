@@ -26,7 +26,7 @@ private struct ExtrasHeader: View {
         HStack(alignment: .top, spacing: 12) {
             BackCircleButton(action: onBack)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 24, weight: .heavy)).foregroundStyle(KJ.ink)
+                Text(title).font(.system(size: 24, weight: .bold)).foregroundStyle(KJ.ink)
                 if let subtitle {
                     Text(subtitle).font(.system(size: 13, weight: .medium)).foregroundStyle(KJ.muted)
                 }
@@ -41,15 +41,7 @@ private struct ExtrasHeader: View {
 
 private struct ExtrasEmpty: View {
     let icon: String, title: String, hint: String
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: icon).font(.system(size: 34, weight: .semibold)).foregroundStyle(KJ.blue)
-                .frame(width: 72, height: 72).background(Circle().fill(KJ.softBlue))
-            Text(title).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
-            Text(hint).font(.system(size: 13, weight: .medium)).foregroundStyle(KJ.muted).multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity).padding(.vertical, 40).padding(.horizontal, 24)
-    }
+    var body: some View { KJEmptyState(icon: icon, title: title, hint: hint) }
 }
 
 private struct ErrorLine: View {
@@ -107,7 +99,7 @@ struct MySpaceCard: View {
                 }
                 Spacer()
                 if let badge {
-                    Text(badge).font(.system(size: 12, weight: .heavy)).foregroundStyle(.white)
+                    Text(badge).font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(KJ.burgundy))
                 }
                 Image(systemName: store.language == .ar ? "chevron.left" : "chevron.right")
@@ -310,7 +302,7 @@ struct NotificationsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     ErrorLine(text: error)
-                    Text(store.l("notif_prefs")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                    Text(store.l("notif_prefs")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                     VStack(spacing: 12) {
                         Toggle(isOn: Binding(get: { prefs.rides }, set: { var n = prefs; n.rides = $0; savePrefs(n) })) {
                             prefLabel(store.l("notif_pref_rides"), store.l("notif_pref_rides_hint"))
@@ -322,7 +314,7 @@ struct NotificationsView: View {
                     .tint(KJ.blue).kjCard()
 
                     HStack {
-                        Text(store.l("notif_title")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                        Text(store.l("notif_title")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                         Spacer()
                         if (items ?? []).contains(where: { $0.isUnread }) {
                             Button(store.l("notif_mark_all")) { Task { await markAll() } }
@@ -443,7 +435,7 @@ struct VehiclesView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: v.category == "moto" ? "motorcycle.fill" : "car.fill").foregroundStyle(KJ.blue)
-                Text("\(v.make) \(v.model)").font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                Text("\(v.make) \(v.model)").font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                 Spacer()
                 if v.isPrimary { badge(store.l("veh_primary"), KJ.success, KJ.successBg) }
                 if v.status == "suspended" { badge(store.l("veh_suspended"), KJ.danger, KJ.dangerBg) }
@@ -467,7 +459,7 @@ struct VehiclesView: View {
     }
 
     private func badge(_ t: String, _ fg: Color, _ bg: Color) -> some View {
-        Text(t).font(.system(size: 11, weight: .heavy)).foregroundStyle(fg)
+        Text(t).font(.system(size: 11, weight: .bold)).foregroundStyle(fg)
             .padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(bg))
     }
 
@@ -578,9 +570,9 @@ struct ReceiptView: View {
                             line(store.l("receipt_payment"), store.l("payment_cash"))
                             Divider()
                             HStack {
-                                Text(store.l("receipt_total")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                                Text(store.l("receipt_total")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                                 Spacer()
-                                Text(KJFormat.dzd(r.fare)).font(.system(size: 22, weight: .heavy)).foregroundStyle(KJ.blue)
+                                Text(KJFormat.dzd(r.fare)).font(.system(size: 22, weight: .bold)).foregroundStyle(KJ.blue)
                             }
                         }
                         .kjCard()
@@ -640,7 +632,7 @@ struct SupportView: View {
                         Label(info, systemImage: "checkmark.circle.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(KJ.success)
                     }
                     sosCard
-                    Text(store.l("support_contact")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                    Text(store.l("support_contact")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                     VStack(alignment: .leading, spacing: 10) {
                         if let c = contact, !c.phone.isEmpty || !c.email.isEmpty {
                             if !c.phone.isEmpty {
@@ -660,7 +652,7 @@ struct SupportView: View {
                     .font(.system(size: 15, weight: .bold)).foregroundStyle(KJ.blue)
                     .frame(maxWidth: .infinity, alignment: .leading).kjCard()
 
-                    Text(store.l("ticket_new")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                    Text(store.l("ticket_new")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                     VStack(alignment: .leading, spacing: 10) {
                         Picker(store.l("ticket_category"), selection: $category) {
                             ForEach(["ride", "payment", "account", "safety", "other"], id: \.self) { Text(store.l("cat_" + $0)).tag($0) }
@@ -687,10 +679,10 @@ struct SupportView: View {
     private var sosCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(store.l("sos_title"), systemImage: "exclamationmark.shield.fill")
-                .font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.danger)
+                .font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.danger)
             Text(store.l("sos_hint")).font(.system(size: 13)).foregroundStyle(KJ.inkSoft)
             Button { confirmSOS = true } label: {
-                Text(store.l("sos_button")).font(.system(size: 16, weight: .heavy)).foregroundStyle(.white)
+                Text(store.l("sos_button")).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).frame(height: 50).background(Capsule().fill(KJ.danger))
             }
             .disabled(busy)

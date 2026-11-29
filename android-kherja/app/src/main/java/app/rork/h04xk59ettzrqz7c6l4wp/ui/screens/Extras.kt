@@ -664,7 +664,7 @@ fun ReceiptScreen(state: AppState, rideId: String, onBack: () -> Unit) {
                     val r = receipt!!
                     KJCard(Modifier.fillMaxWidth()) {
                         Text(state.l("receipt_total"), color = KJ.muted, fontSize = 13.sp)
-                        Text(dzd(r.fare), fontSize = 34.sp, fontWeight = FontWeight.Black, color = KJ.ink)
+                        Text(dzd(r.fare), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
                         Spacer(Modifier.height(4.dp))
                         Pill(state.l("completed"), KJ.success, KJ.successBg, icon = Icons.Filled.CheckCircle)
                         Spacer(Modifier.height(16.dp))

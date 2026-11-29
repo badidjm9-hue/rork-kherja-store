@@ -109,9 +109,9 @@ struct DriverStatusView: View {
                         .scaleEffect(pulse ? 1.08 : 0.94)
                     Circle()
                         .fill(tint.opacity(0.16))
-                        .frame(width: 104, height: 104)
+                        .frame(width: 88, height: 88)
                     Image(systemName: icon)
-                        .font(.system(size: 40, weight: .bold))
+                        .font(.system(size: 32, weight: .semibold))
                         .foregroundStyle(tint)
                         .symbolEffect(.pulse, isActive: kind == .pending && !reduceMotion)
                 }
@@ -123,7 +123,7 @@ struct DriverStatusView: View {
 
                 VStack(spacing: 10) {
                     Text(store.l(titleKey))
-                        .font(.system(size: 24, weight: .heavy))
+                        .font(.system(size: 24, weight: .bold))
                         .foregroundStyle(KJ.ink)
                         .multilineTextAlignment(.center)
                     Text(store.l(bodyKey))
@@ -206,7 +206,7 @@ struct DriverHomeView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(store.l("driver_space"))
-                        .font(.system(size: 26, weight: .heavy))
+                        .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(online ? store.l("online_subtitle") : store.l("offline_subtitle"))
                         .font(.system(size: 13, weight: .medium))
@@ -251,12 +251,12 @@ struct DriverHomeView: View {
         VStack(spacing: 0) {
             HStack {
                 Text(store.l("new_requests"))
-                    .font(.system(size: 17, weight: .heavy))
+                    .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Spacer()
                 if !requests.isEmpty {
                     Text("\(requests.count)")
-                        .font(.system(size: 13, weight: .heavy))
+                        .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -267,31 +267,14 @@ struct DriverHomeView: View {
             .padding(.bottom, 10)
 
             if !online {
-                VStack(spacing: 12) {
-                    Image(systemName: "power.circle.fill")
-                        .font(.system(size: 52, weight: .semibold))
-                        .foregroundStyle(KJ.softBlueMid)
-                    Text(store.l("go_online_first"))
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(KJ.muted)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                KJEmptyState(icon: "power", title: store.l("go_online_first"))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if loading {
                 Spacer()
                 ProgressView().tint(KJ.blue).scaleEffect(1.2)
                 Spacer()
             } else if requests.isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "tray")
-                        .font(.system(size: 40, weight: .semibold))
-                        .foregroundStyle(KJ.softBlueMid)
-                    Text(store.l("no_requests"))
-                        .font(.system(size: 17, weight: .bold))
-                        .foregroundStyle(KJ.ink)
-                    Text(store.l("no_requests_hint"))
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(KJ.muted)
-                }
+                KJEmptyState(icon: "tray", title: store.l("no_requests"), hint: store.l("no_requests_hint"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
@@ -405,7 +388,7 @@ struct OnlineToggle: View {
                     .fill(isOn ? KJ.success : KJ.muted.opacity(0.4))
                     .frame(width: 10, height: 10)
                 Text(isOn ? "En ligne" : "Hors ligne")
-                    .font(.system(size: 14, weight: .heavy))
+                    .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(isOn ? KJ.success : KJ.muted)
             }
             .padding(.horizontal, 16)
@@ -434,7 +417,7 @@ struct DriverRequestCard: View {
                 HStack(spacing: 8) {
                     Circle().fill(KJ.success).frame(width: 9, height: 9)
                     Text("Nouvelle course")
-                        .font(.system(size: 13, weight: .heavy))
+                        .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(KJ.success)
                     Spacer()
                     Text(String(format: "%.1f km", request.distanceKm))
@@ -450,7 +433,7 @@ struct DriverRequestCard: View {
                     Spacer()
                     VStack(alignment: .trailing, spacing: 4) {
                         Text(KJFormat.dzd(request.proposedFare))
-                            .font(.system(size: 22, weight: .heavy))
+                            .font(.system(size: 22, weight: .bold))
                             .foregroundStyle(KJ.ink)
                         if let estimate = request.estimatedFare {
                             Text(request.proposedFare >= estimate ? store.l("price_ok") : store.l("price_low"))
@@ -547,7 +530,7 @@ struct DriverOfferSheet: View {
 
             VStack(spacing: 4) {
                 Text(store.l("new_ride_request"))
-                    .font(.system(size: 20, weight: .heavy))
+                    .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Text("\(request.pickupLabel) → \(request.destLabel)")
                     .font(.system(size: 14, weight: .semibold))
@@ -604,12 +587,12 @@ struct DriverOfferSheet: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(KJ.muted)
             Text(KJFormat.dzd(price))
-                .font(.system(size: 36, weight: .heavy))
+                .font(.system(size: 36, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .contentTransition(.numericText())
             HStack(spacing: 12) {
                 Button { adjust(-50) } label: {
-                    Image(systemName: "minus").font(.system(size: 16, weight: .heavy)).foregroundStyle(KJ.blue)
+                    Image(systemName: "minus").font(.system(size: 16, weight: .bold)).foregroundStyle(KJ.blue)
                         .frame(width: 52, height: 44).background(Circle().fill(KJ.softBlue))
                 }
                 .buttonStyle(.plain)
@@ -621,7 +604,7 @@ struct DriverOfferSheet: View {
                             .font(.system(size: 10, weight: .bold))
                             .foregroundStyle(KJ.muted)
                         Text(preview.map { KJFormat.dzd($0.suggested) } ?? "…")
-                            .font(.system(size: 13, weight: .heavy))
+                            .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(KJ.blue)
                     }
                     .padding(.horizontal, 14)
@@ -631,7 +614,7 @@ struct DriverOfferSheet: View {
                 .buttonStyle(.plain)
 
                 Button { adjust(50) } label: {
-                    Image(systemName: "plus").font(.system(size: 16, weight: .heavy)).foregroundStyle(KJ.blue)
+                    Image(systemName: "plus").font(.system(size: 16, weight: .bold)).foregroundStyle(KJ.blue)
                         .frame(width: 52, height: 44).background(Circle().fill(KJ.softBlue))
                 }
                 .buttonStyle(.plain)
@@ -658,7 +641,7 @@ struct DriverOfferSheet: View {
                     Spacer()
                     if let preview {
                         Text(KJFormat.dzd(preview.net))
-                            .font(.system(size: 17, weight: .heavy))
+                            .font(.system(size: 17, weight: .bold))
                             .foregroundStyle(KJ.success)
                             .contentTransition(.numericText())
                     } else if previewError {
@@ -737,7 +720,7 @@ struct DriverActiveRideView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("active_ride"))
-                        .font(.system(size: 20, weight: .heavy))
+                        .font(.system(size: 20, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text("\(ride.pickupLabel) → \(ride.destLabel)")
                         .font(.system(size: 13, weight: .semibold))
@@ -746,7 +729,7 @@ struct DriverActiveRideView: View {
                 }
                 Spacer()
                 Text(KJFormat.dzd(ride.fare))
-                    .font(.system(size: 24, weight: .heavy))
+                    .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(KJ.blue)
             }
 
@@ -832,7 +815,7 @@ struct DriverProfileView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("my_vehicle"))
-                        .font(.system(size: 28, weight: .heavy))
+                        .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(KJ.ink)
                 }
                 .padding(.top, 16)
@@ -895,7 +878,7 @@ struct DriverProfileView: View {
     private var documentSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(store.language == .ar ? "وثائق السائق" : "Documents du chauffeur")
-                .font(.system(size: 18, weight: .heavy)).foregroundStyle(KJ.ink)
+                .font(.system(size: 18, weight: .bold)).foregroundStyle(KJ.ink)
             Text(store.language == .ar ? "حمّل صورة أو ملف PDF واضحاً. الحد الأقصى 10 ميغابايت." : "Ajoutez une image ou un PDF lisible. 10 Mo maximum.")
                 .font(.system(size: 12, weight: .medium)).foregroundStyle(KJ.muted)
             let required: [(String, String)] = [

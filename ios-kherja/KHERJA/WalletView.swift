@@ -24,7 +24,7 @@ struct WalletView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("my_wallet"))
-                        .font(.system(size: 28, weight: .heavy))
+                        .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(store.l("wallet_subtitle"))
                         .font(.system(size: 14, weight: .medium))
@@ -37,7 +37,7 @@ struct WalletView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Text(store.l("transactions"))
-                            .font(.system(size: 18, weight: .heavy))
+                            .font(.system(size: 18, weight: .bold))
                             .foregroundStyle(KJ.ink)
                         Spacer()
                     }
@@ -92,7 +92,7 @@ struct WalletView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.85))
                 Text("\(isDriver ? "+" : "")\(KJFormat.dzd(abs(balance)))")
-                    .font(.system(size: 30, weight: .heavy))
+                    .font(.system(size: 30, weight: .bold))
                     .foregroundStyle(.white)
             }
             Spacer()
@@ -151,7 +151,7 @@ struct TransactionRow: View {
                 Text(transaction.amount >= 0
                     ? "+ \(KJFormat.dzd(transaction.amount))"
                     : "- \(KJFormat.dzd(abs(transaction.amount)))")
-                    .font(.system(size: 15, weight: .heavy))
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(transaction.amount >= 0 ? KJ.success : KJ.danger)
                 Text(transaction.amount >= 0 ? "Crédit" : "Débit")
                     .font(.system(size: 10, weight: .bold))

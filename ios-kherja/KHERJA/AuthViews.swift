@@ -111,7 +111,7 @@ private struct GlassField: View {
                 .frame(width: 26)
             VStack(alignment: .leading, spacing: 2) {
                 Text(labels.primary)
-                    .font(.system(size: 14, weight: .heavy))
+                    .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Group {
                     if secure && !shown {
@@ -169,7 +169,7 @@ private struct BiButton: View {
         Button(action: action) {
             ZStack {
                 VStack(spacing: 0) {
-                    Text(labels.primary).font(.system(size: 20, weight: .heavy))
+                    Text(labels.primary).font(.system(size: 20, weight: .bold))
                     Text(labels.secondary).font(.system(size: 14, weight: .medium)).opacity(0.92)
                 }
                 .opacity(loading ? 0 : 1)
@@ -216,7 +216,7 @@ private struct AuthTabs: View {
             HStack(spacing: 10) {
                 if active { Image(systemName: "person.fill").font(.system(size: 20, weight: .semibold)) }
                 VStack(spacing: 0) {
-                    Text(labels.primary).font(.system(size: 15, weight: .heavy))
+                    Text(labels.primary).font(.system(size: 15, weight: .bold))
                     Text(labels.secondary).font(.system(size: 13, weight: .medium)).opacity(0.9)
                 }
             }
@@ -238,7 +238,7 @@ private struct CheckBox: View {
             RoundedRectangle(cornerRadius: 9, style: .continuous)
                 .fill(checked ? KJ.blue : Color.white)
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(KJ.blue, lineWidth: 2))
-                .overlay(Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy)).foregroundStyle(.white).opacity(checked ? 1 : 0))
+                .overlay(Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(.white).opacity(checked ? 1 : 0))
                 .frame(width: 30, height: 30)
         }
         .buttonStyle(.plain)
@@ -262,7 +262,7 @@ private struct RoleChoice: View {
                     if selected { Circle().fill(KJ.blue).frame(width: 11, height: 11) }
                 }
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(labels.primary).font(.system(size: 15, weight: .heavy)).foregroundStyle(KJ.ink)
+                    Text(labels.primary).font(.system(size: 15, weight: .bold)).foregroundStyle(KJ.ink)
                     Text(labels.secondary).font(.system(size: 13, weight: .medium)).foregroundStyle(KJ.inkSoft)
                 }
                 Spacer(minLength: 0)
@@ -398,11 +398,11 @@ struct AuthView: View {
             KJLogo(height: register ? 72 : 88).padding(.top, 8)
             if register {
                 let t = biLabels(store, "auth_register_title")
-                Text(t.primary).font(.system(size: 26, weight: .heavy)).foregroundStyle(KJ.ink).padding(.top, 8)
+                Text(t.primary).font(.system(size: 26, weight: .bold)).foregroundStyle(KJ.ink).padding(.top, 8)
                 Text(t.secondary).font(.system(size: 18, weight: .medium)).foregroundStyle(KJ.inkSoft)
                 Text(biLabels(store, "auth_join").primary).font(.system(size: 14)).foregroundStyle(KJ.muted)
             } else {
-                Text(L10n.string("app_tagline_ar", .ar)).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink).padding(.top, 4)
+                Text(L10n.string("app_tagline_ar", .ar)).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink).padding(.top, 4)
                 Text(L10n.string("app_tagline", .fr)).font(.system(size: 14)).foregroundStyle(KJ.inkSoft)
                 Image("kj_duo").resizable().scaledToFit().frame(height: 140).padding(.top, 4)
             }
@@ -478,7 +478,7 @@ struct AuthView: View {
                 errorMessage = nil
             } label: {
                 HStack(spacing: 6) {
-                    Text(l.primary).font(.system(size: 16, weight: .heavy))
+                    Text(l.primary).font(.system(size: 16, weight: .bold))
                     Image(systemName: "arrow.forward").font(.system(size: 14, weight: .bold))
                 }
                 .foregroundStyle(KJ.burgundy)
@@ -589,7 +589,7 @@ struct ForgotPasswordView: View {
             VStack(spacing: 0) {
                 KJLogo(height: 72).padding(.top, 8)
                 let t = biLabels(store, "auth_forgot_title")
-                Text(t.primary).font(.system(size: 26, weight: .heavy)).foregroundStyle(KJ.ink).padding(.top, 14)
+                Text(t.primary).font(.system(size: 26, weight: .bold)).foregroundStyle(KJ.ink).padding(.top, 14)
                 Text(t.secondary).font(.system(size: 16)).foregroundStyle(KJ.inkSoft)
                 Text(biLabels(store, "auth_forgot_hint").primary)
                     .font(.system(size: 14)).foregroundStyle(KJ.muted)
@@ -663,7 +663,7 @@ struct LinkPhoneView: View {
             VStack(spacing: 0) {
                 KJLogo(height: 72).padding(.top, 32)
                 let t = biLabels(store, "link_title")
-                Text(t.primary).font(.system(size: 26, weight: .heavy)).foregroundStyle(KJ.ink).padding(.top, 14)
+                Text(t.primary).font(.system(size: 26, weight: .bold)).foregroundStyle(KJ.ink).padding(.top, 14)
                 Text(t.secondary).font(.system(size: 16)).foregroundStyle(KJ.inkSoft)
                 Text(biLabels(store, "link_hint").primary)
                     .font(.system(size: 14)).foregroundStyle(KJ.muted)

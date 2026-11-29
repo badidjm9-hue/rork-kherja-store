@@ -111,7 +111,7 @@ struct NegotiationView: View {
                     .foregroundStyle(KJ.blue)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("negotiation_open"))
-                        .font(.system(size: 18, weight: .heavy))
+                        .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text("\(request.pickupLabel) → \(request.destLabel) · \(KJFormat.dzd(request.proposedFare))")
                         .font(.system(size: 13, weight: .semibold))
@@ -189,7 +189,7 @@ struct NegotiationView: View {
                     .foregroundStyle(KJ.blue)
                 VStack(spacing: 0) {
                     Text(Self.clock(remaining))
-                        .font(.system(size: 30, weight: .heavy, design: .monospaced))
+                        .font(.system(size: 30, weight: .bold, design: .monospaced))
                         .foregroundStyle(KJ.ink)
                     Text(store.l("time_left"))
                         .font(.system(size: 13, weight: .medium))
@@ -351,14 +351,14 @@ struct OfferCard: View {
                 .frame(width: 54, height: 54)
                 .overlay(
                     Text(initials)
-                        .font(.system(size: 19, weight: .heavy))
+                        .font(.system(size: 19, weight: .bold))
                         .foregroundStyle(KJ.blue)
                 )
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(driverName)
-                        .font(.system(size: 17, weight: .heavy))
+                        .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     HStack(spacing: 3) {
                         Image(systemName: "star.fill")
@@ -387,7 +387,7 @@ struct OfferCard: View {
 
             VStack(alignment: .trailing, spacing: 6) {
                 Text(KJFormat.dzd(offer.price))
-                    .font(.system(size: 24, weight: .heavy))
+                    .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 Text("Prix")
                     .font(.system(size: 11, weight: .semibold))

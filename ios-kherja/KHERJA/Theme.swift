@@ -209,3 +209,35 @@ enum KJFormat {
         return n < 0 ? "-" + out : out
     }
 }
+
+
+// MARK: - Empty state (shared; small refined icon in a soft circle)
+
+struct KJEmptyState: View {
+    let icon: String
+    let title: String
+    var hint: String? = nil
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.system(size: 24, weight: .medium))
+                .foregroundStyle(KJ.blue)
+                .frame(width: 64, height: 64)
+                .background(Circle().fill(KJ.softBlue))
+            Text(title)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(KJ.ink)
+            if let hint {
+                Text(hint)
+                    .font(.system(size: 14, weight: .regular))
+                    .foregroundStyle(KJ.muted)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+        .padding(.horizontal, 24)
+        .accessibilityElement(children: .combine)
+    }
+}

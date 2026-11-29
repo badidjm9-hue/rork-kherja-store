@@ -237,7 +237,7 @@ fun Avatar(name: String, size: Dp = 46.dp, brush: Brush = KJ.buttonGradient) {
         Text(
             name.trim().take(1).uppercase().ifEmpty { "K" },
             color = Color.White,
-            fontWeight = FontWeight.Black,
+            fontWeight = FontWeight.Bold,
             fontSize = (size.value * 0.42f).sp,
         )
     }
@@ -295,9 +295,11 @@ fun EmptyState(icon: ImageVector, title: String, subtitle: String? = null) {
         Modifier.fillMaxWidth().padding(vertical = 48.dp, horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        IconCircle(icon, size = 64.dp)
-        Spacer(Modifier.height(14.dp))
-        Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = KJ.ink)
+        Box(Modifier.size(64.dp).clip(CircleShape).background(KJ.softBlue), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = KJ.blue, modifier = Modifier.size(24.dp))
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(title, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = KJ.ink)
         if (subtitle != null) {
             Spacer(Modifier.height(4.dp))
             Text(subtitle, color = KJ.muted, fontSize = 14.sp)

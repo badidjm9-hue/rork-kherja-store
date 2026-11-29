@@ -33,7 +33,7 @@ struct HistoryView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(isDriver ? store.l("tab_jobs") : store.l("my_trips"))
-                        .font(.system(size: 28, weight: .heavy))
+                        .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(isDriver ? store.l("trips_subtitle") : store.l("trips_subtitle"))
                         .font(.system(size: 14, weight: .medium))
@@ -55,17 +55,7 @@ struct HistoryView: View {
                 }
                 .scrollDisabled(true)
             } else if filtered.isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "clock.badge.questionmark")
-                        .font(.system(size: 40, weight: .semibold))
-                        .foregroundStyle(KJ.softBlueMid)
-                    Text(store.l("no_trips"))
-                        .font(.system(size: 17, weight: .bold))
-                        .foregroundStyle(KJ.ink)
-                    Text(store.l("no_trips_hint"))
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(KJ.muted)
-                }
+                KJEmptyState(icon: "clock.badge.questionmark", title: store.l("no_trips"), hint: store.l("no_trips_hint"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
@@ -151,7 +141,7 @@ struct RideCard: View {
                         .foregroundStyle(KJ.muted)
                     Spacer()
                     Text("#TRK-\(trkNumber)")
-                        .font(.system(size: 12, weight: .heavy, design: .monospaced))
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
                         .foregroundStyle(KJ.muted)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -172,7 +162,7 @@ struct RideCard: View {
 
                     VStack(alignment: .trailing, spacing: 6) {
                         Text(KJFormat.dzd(ride.fare))
-                            .font(.system(size: 22, weight: .heavy))
+                            .font(.system(size: 22, weight: .bold))
                             .foregroundStyle(KJ.ink)
                         if ride.status == "completed" {
                             Label("Payé", systemImage: "creditcard.fill")
@@ -258,7 +248,7 @@ struct RideDetailView: View {
                     VStack(spacing: 6) {
                         KJSuccessCheck(size: 60)
                         Text(store.l("ride_done_success"))
-                            .font(.system(size: 22, weight: .heavy))
+                            .font(.system(size: 22, weight: .bold))
                             .foregroundStyle(KJ.success)
                         Text(store.l("thanks_kherja"))
                             .font(.system(size: 15, weight: .medium))
@@ -275,7 +265,7 @@ struct RideDetailView: View {
 
                     VStack(alignment: .leading, spacing: 14) {
                         Text(store.l("summary"))
-                            .font(.system(size: 18, weight: .heavy))
+                            .font(.system(size: 18, weight: .bold))
                             .foregroundStyle(KJ.ink)
 
                         receiptRow(icon: "car.fill", label: store.l("ride_fare"), amount: ride.fare)
@@ -284,11 +274,11 @@ struct RideDetailView: View {
                         Divider()
                         HStack {
                             Text(store.l("total_paid"))
-                                .font(.system(size: 17, weight: .heavy))
+                                .font(.system(size: 17, weight: .bold))
                                 .foregroundStyle(KJ.ink)
                             Spacer()
                             Text(KJFormat.dzd(ride.fare))
-                                .font(.system(size: 22, weight: .heavy))
+                                .font(.system(size: 22, weight: .bold))
                                 .foregroundStyle(KJ.blue)
                         }
                     }

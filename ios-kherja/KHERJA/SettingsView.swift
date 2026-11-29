@@ -26,7 +26,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.l("settings"))
-                        .font(.system(size: 28, weight: .heavy))
+                        .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(KJ.ink)
                 }
                 .padding(.top, 16)
@@ -68,7 +68,7 @@ struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(store.l("my_space")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+                    Text(store.l("my_space")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
                     MySpaceCard { extrasPage = $0 }
                 }
 
@@ -187,12 +187,12 @@ struct SettingsView: View {
                 .frame(width: 66, height: 66)
                 .overlay(
                     Text(initials)
-                        .font(.system(size: 23, weight: .heavy))
+                        .font(.system(size: 23, weight: .bold))
                         .foregroundStyle(KJ.blue)
                 )
             VStack(alignment: .leading, spacing: 4) {
                 Text(store.profile?.name ?? "—")
-                    .font(.system(size: 19, weight: .heavy))
+                    .font(.system(size: 19, weight: .bold))
                     .foregroundStyle(KJ.ink)
                 HStack(spacing: 10) {
                     Label(String(format: "%.1f", store.profile?.ratingAvg ?? 5), systemImage: "star.fill")
@@ -214,7 +214,7 @@ struct SettingsView: View {
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .font(.system(size: 17, weight: .heavy))
+                .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(KJ.ink)
             VStack(alignment: .leading, spacing: 12) {
                 content()
@@ -358,7 +358,7 @@ private struct SettingsInfoView: View {
                         let item = items[index]
                         VStack(alignment: .leading, spacing: 6) {
                             Text(item.0)
-                                .font(.system(size: 16, weight: .heavy))
+                                .font(.system(size: 16, weight: .bold))
                                 .foregroundStyle(KJ.ink)
                             Text(item.1)
                                 .font(.system(size: 14, weight: .medium))

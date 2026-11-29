@@ -47,7 +47,7 @@ struct DeliveryView: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(store.l("delivery_title"))
-                        .font(.system(size: 26, weight: .heavy))
+                        .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(KJ.ink)
                     Text(store.l(isDriver ? "delivery_driver_hint" : "delivery_passenger_hint"))
                         .font(.system(size: 13, weight: .medium))
@@ -156,7 +156,7 @@ struct DeliveryView: View {
                     .font(.system(size: 12, weight: .medium)).foregroundStyle(KJ.muted)
                 if let quote {
                     Text("\(store.l("delivery_fee")): \(quote.deliveryFee) DZD")
-                        .font(.system(size: 21, weight: .heavy)).foregroundStyle(KJ.blue)
+                        .font(.system(size: 21, weight: .bold)).foregroundStyle(KJ.blue)
                 } else {
                     Text(store.l("computing_price")).font(.system(size: 13, weight: .medium)).foregroundStyle(KJ.muted)
                 }
@@ -207,7 +207,7 @@ struct DeliveryView: View {
 
     private func orderCard(_ order: DeliveryOrder, passenger: Bool) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(store.l("delivery_active")).font(.system(size: 17, weight: .heavy)).foregroundStyle(KJ.ink)
+            Text(store.l("delivery_active")).font(.system(size: 17, weight: .bold)).foregroundStyle(KJ.ink)
             Text("\(order.pickupLabel) → \(order.destLabel)")
                 .font(.system(size: 14, weight: .semibold)).foregroundStyle(KJ.ink)
             Text(order.packageDescription).font(.system(size: 13)).foregroundStyle(KJ.muted)

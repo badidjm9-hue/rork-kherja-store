@@ -124,7 +124,7 @@ struct CompleteProfileView: View {
             KJLogo(height: 72)
 
             Text(store.l("name"))
-                .font(.system(size: 26, weight: .heavy))
+                .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(KJ.ink)
                 .padding(.top, 26)
 

@@ -32,7 +32,7 @@ struct AddressPickerSheet: View {
         VStack(spacing: 0) {
             HStack {
                 BackCircleButton { dismiss() }
-                Text(title).font(.system(size: 22, weight: .heavy)).foregroundStyle(KJ.ink)
+                Text(title).font(.system(size: 22, weight: .bold)).foregroundStyle(KJ.ink)
                 Spacer()
             }
             .padding(.horizontal, 20).padding(.top, 12)

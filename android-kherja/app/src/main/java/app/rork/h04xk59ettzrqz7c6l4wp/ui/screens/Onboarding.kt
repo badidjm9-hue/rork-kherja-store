@@ -221,7 +221,7 @@ private fun LanguageCard(title: String, sub: String, badge: String, selected: Bo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(46.dp).clip(CircleShape).background(if (selected) KJ.blue else KJ.softBlue), contentAlignment = Alignment.Center) {
-            Text(badge, color = if (selected) Color.White else KJ.blue, fontWeight = FontWeight.Black, fontSize = 17.sp)
+            Text(badge, color = if (selected) Color.White else KJ.blue, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -392,7 +392,7 @@ private fun OtpStep(state: AppState, phone: String, devCode: String?, ctx: OtpCo
             ) {
                 Text(state.l("dev_code_banner"), color = KJ.inkSoft, fontSize = 13.sp, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(4.dp))
-                Text(devCode, fontWeight = FontWeight.Black, fontSize = 24.sp, color = KJ.ink, letterSpacing = 6.sp)
+                Text(devCode, fontWeight = FontWeight.Bold, fontSize = 24.sp, color = KJ.ink, letterSpacing = 6.sp)
             }
         }
 
@@ -430,7 +430,7 @@ private fun OtpStep(state: AppState, phone: String, devCode: String?, ctx: OtpCo
                             },
                             label = "otp-digit-$i",
                         ) { digit ->
-                            Text(digit, fontSize = 24.sp, fontWeight = FontWeight.Black, color = KJ.ink)
+                            Text(digit, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
                         }
                     }
                 }

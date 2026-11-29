@@ -416,7 +416,7 @@ private fun RequestCard(state: AppState, req: RideRequest, myOffer: Offer?, me: 
                 RatingBadge(req.passenger?.ratingAvg ?: 0.0, req.passenger?.tripsCount)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(dzd(req.proposedFare), fontWeight = FontWeight.Black, fontSize = 20.sp, color = KJ.ink)
+                Text(dzd(req.proposedFare), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = KJ.ink)
                 Pill(
                     if (ok) state.l("price_ok") else state.l("price_low"),
                     if (ok) KJ.success else KJ.warning,
@@ -527,7 +527,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
                     price = (price - 50).coerceAtLeast(p?.minPrice ?: 50)
                 })
                 Text(
-                    dzd(price), fontSize = 30.sp, fontWeight = FontWeight.Black, color = KJ.ink,
+                    dzd(price), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = KJ.ink,
                     textAlign = TextAlign.Center, modifier = Modifier.weight(1f).animateContentSize(),
                 )
                 IconCircle(Icons.Filled.Add, size = 48.dp, onClick = {
@@ -544,7 +544,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
                     Icon(Icons.Filled.Payments, null, tint = KJ.success, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(state.l("net_gain"), color = KJ.success, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Text(dzd(p.net), color = KJ.success, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                    Text(dzd(p.net), color = KJ.success, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 }
                 if (price != p.suggested) {
                     Spacer(Modifier.height(8.dp))
@@ -747,7 +747,7 @@ private fun DriverActiveRide(state: AppState, rideId: String) {
                         passenger?.let { RatingBadge(it.ratingAvg, it.tripsCount) }
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text(dzd(r.fare), fontWeight = FontWeight.Black, fontSize = 22.sp, color = KJ.ink)
+                        Text(dzd(r.fare), fontWeight = FontWeight.Bold, fontSize = 22.sp, color = KJ.ink)
                         Text(state.l("cash_on_delivery"), color = KJ.success, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }

@@ -77,7 +77,7 @@ private val typography = Typography(
     labelLarge = base.labelLarge.copy(fontWeight = FontWeight.Bold),
 )
 
-val PriceStyle = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Black, color = KJ.ink)
+val PriceStyle = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
 
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {

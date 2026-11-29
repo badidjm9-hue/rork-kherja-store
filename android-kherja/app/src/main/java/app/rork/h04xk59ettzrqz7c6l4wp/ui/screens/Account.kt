@@ -182,7 +182,7 @@ private fun RideRow(state: AppState, ride: Ride, driver: Boolean, onReceipt: () 
                 Pill(label, fg, bg)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(dzd(ride.fare), fontWeight = FontWeight.Black, fontSize = 18.sp, color = KJ.ink)
+                Text(dzd(ride.fare), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = KJ.ink)
                 if (driver && ride.driverNet != null && ride.status == "completed") {
                     Text("${state.l("net_earning")} ${dzd(ride.driverNet)}", color = KJ.success, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
@@ -255,7 +255,7 @@ fun WalletScreen(state: AppState, driver: Boolean) {
                         Text(if (driver) state.l("total_earnings") else state.l("total_paid"), color = Color.White.copy(alpha = 0.85f), fontWeight = FontWeight.SemiBold)
                     }
                     Spacer(Modifier.height(8.dp))
-                    Text(dzd(kotlin.math.abs(balance)), color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Black)
+                    Text(dzd(kotlin.math.abs(balance)), color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Payments, null, tint = Color.White, modifier = Modifier.size(16.dp))
@@ -623,7 +623,7 @@ internal fun SettingsMain(state: AppState, onOpen: (String) -> Unit) {
 @Composable
 private fun StatTile(modifier: Modifier, value: String, label: String) {
     Column(modifier.clip(RoundedCornerShape(16.dp)).background(KJ.softBlue).padding(12.dp)) {
-        Text(value, fontWeight = FontWeight.Black, fontSize = 20.sp, color = KJ.ink)
+        Text(value, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = KJ.ink)
         Text(label, color = KJ.muted, fontSize = 12.sp)
     }
 }
