@@ -732,7 +732,7 @@ private fun DriverActiveRide(state: AppState, rideId: String) {
             }
         }
         Column(
-            Modifier.fillMaxWidth().shadow(20.dp, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+            Modifier.fillMaxWidth().shadow(8.dp, RoundedCornerShape(topStart = KJ.radiusSheet, topEnd = KJ.radiusSheet))
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(KJ.canvas)
                 .verticalScroll(rememberScrollState()).padding(20.dp),
         ) {

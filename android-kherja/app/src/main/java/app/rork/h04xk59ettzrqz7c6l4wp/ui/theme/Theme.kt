@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object KJ {
@@ -29,9 +30,21 @@ object KJ {
     val warning = Color(0xFFF0A52D)
     val warningBg = Color(0xFFFFF4E0)
 
-    val buttonGradient = Brush.horizontalGradient(listOf(blueLight, blue))
-    val burgundyGradient = Brush.linearGradient(listOf(burgundyBright, burgundy))
-    val canvasGradient = Brush.verticalGradient(0f to Color(0xFFE8EDFA), 0.35f to canvas, 1f to canvas)
+    // Official design system: flat royal-blue actions, burgundy as a controlled accent.
+    // Names kept so every existing call site inherits the new look.
+    val buttonGradient = Brush.horizontalGradient(listOf(blue, blue))
+    val burgundyGradient = Brush.linearGradient(listOf(burgundy, burgundy))
+    val canvasGradient = Brush.verticalGradient(0f to Color(0xFFE9EFFD), 0.30f to Color(0xFFF3F6FD), 0.6f to canvas, 1f to canvas)
+
+    // Tokens (mirror iOS KJ.Radius / KJ.Size / KJ.Shadow)
+    val radiusControl = 14.dp
+    val radiusButton = 16.dp
+    val radiusCard = 18.dp
+    val radiusSheet = 24.dp
+    val buttonHeight = 52.dp
+    val screenPadding = 20.dp
+    val shadowElevation = 6.dp
+    val shadowColor = Color(0xFF0D1B4C)
 }
 
 private val colors = lightColorScheme(

@@ -412,7 +412,7 @@ struct OnlineToggle: View {
             .frame(height: 44)
             .background(Capsule().fill(.white))
             .overlay(Capsule().strokeBorder(isOn ? KJ.success.opacity(0.4) : .clear))
-            .shadow(color: Color(hex: 0x075BFF).opacity(0.08), radius: 8, y: 4)
+            .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         }
         .buttonStyle(.plain)
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: isOn)
@@ -485,7 +485,7 @@ struct DriverRequestCard: View {
             .background(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .fill(.white)
-                    .shadow(color: Color(hex: 0x075BFF).opacity(0.10), radius: 12, y: 6)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
         }
         .buttonStyle(.plain)
@@ -1039,7 +1039,7 @@ struct DriverProfileView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(.white)
-                        .shadow(color: Color(hex: 0x075BFF).opacity(0.07), radius: 8, y: 4)
+                        .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
                 )
         }
     }

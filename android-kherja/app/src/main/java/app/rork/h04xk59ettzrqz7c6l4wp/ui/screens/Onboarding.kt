@@ -171,10 +171,12 @@ fun OnboardingFlow(state: AppState) {
 
 @Composable
 private fun CornerBlobs() {
-    Box(Modifier.fillMaxWidth().height(220.dp)) {
-        Box(Modifier.size(180.dp).padding(start = 0.dp).alpha(0.10f).clip(CircleShape).background(KJ.blue).align(Alignment.TopStart))
-        Box(Modifier.size(120.dp).alpha(0.08f).clip(CircleShape).background(KJ.burgundy).align(Alignment.TopEnd))
-    }
+    // Soft pale-blue atmospheric wash (official design direction) instead of saturated circles.
+    Box(
+        Modifier.fillMaxWidth().height(220.dp).background(
+            Brush.verticalGradient(listOf(Color(0xFFDCE6FF).copy(alpha = 0.85f), Color(0xFFEEF2FE).copy(alpha = 0.5f), Color.Transparent)),
+        ),
+    )
 }
 
 @Composable

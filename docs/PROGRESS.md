@@ -316,3 +316,9 @@ Known limits
 - From frame 3 on, the source canvas cuts off the car, so those edges are faded to transparent.
 - Scenery seen through the car windows is kept as part of the glass.
 - Outlines were traced by hand and refined automatically; small edge imperfections are possible.
+
+## Official design-system adoption (blue/white reference) — token-level migration
+- Scope done: centralized tokens only (iOS `KJ.Radius/Size/Space/Shadow` in `Theme.swift`; Android `KJ.radius*/buttonHeight/shadow*` in `Theme.kt`; Admin `--radius` + `.kj-card` in `index.css`).
+- Flat royal-blue buttons (52 pt, radius 16, no glossy gradient / colored glow), cards radius 18 with a soft ink shadow, bottom sheets radius 24 / lighter shadow, saturated corner circles replaced by a pale-blue atmospheric wash, 13 hand-written blue iOS shadows moved to the token.
+- Palette, KJ logo, characters/car and Welcome animation untouched.
+- NOT done / not verified: no iOS or Android build was possible here (no Xcode / Android SDK); visual result never seen on a device. Reference's soft-3D illustrations (food, parcel, empty states, Algerian architecture), map restyling, per-screen layout alignment and Arabic/French/English visual QA remain open.

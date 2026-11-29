@@ -79,7 +79,7 @@ extension View {
                 .fill(.ultraThinMaterial)
                 .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(Color.white.opacity(0.55)))
                 .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).strokeBorder(Color.white.opacity(0.9), lineWidth: 1))
-                .shadow(color: KJ.blue.opacity(0.10), radius: 14, x: 0, y: 6)
+                .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )
     }
 }
@@ -188,7 +188,7 @@ private struct BiButton: View {
             .frame(maxWidth: .infinity)
             .frame(height: 64)
             .background(Capsule().fill(KJ.buttonGradient))
-            .shadow(color: KJ.blue.opacity(0.35), radius: 14, x: 0, y: 8)
+            .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         }
         .buttonStyle(.plain)
         .disabled(loading)

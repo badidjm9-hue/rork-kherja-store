@@ -107,7 +107,7 @@ struct WalletView: View {
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .fill(KJ.buttonGradient)
-                .shadow(color: KJ.blue.opacity(0.35), radius: 16, y: 8)
+                .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )
     }
 
@@ -165,7 +165,7 @@ struct TransactionRow: View {
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(.white)
-                .shadow(color: Color(hex: 0x075BFF).opacity(0.06), radius: 8, y: 4)
+                .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )
     }
 

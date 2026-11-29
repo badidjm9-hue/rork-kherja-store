@@ -116,7 +116,7 @@ struct HistoryView: View {
             .background(
                 Capsule().fill(filter == id ? AnyShapeStyle(KJ.buttonGradient) : AnyShapeStyle(Color.white))
             )
-            .shadow(color: Color(hex: 0x075BFF).opacity(0.08), radius: 8, y: 4)
+            .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         }
         .buttonStyle(.plain)
     }
@@ -189,7 +189,7 @@ struct RideCard: View {
             .background(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .fill(.white)
-                    .shadow(color: Color(hex: 0x075BFF).opacity(0.08), radius: 12, y: 6)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
         }
         .buttonStyle(KJPressableStyle())

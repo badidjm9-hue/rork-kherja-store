@@ -118,7 +118,7 @@ private fun bi(state: AppState, key: String): Pair<String, String> {
 
 /** Frosted-glass surface: translucent white, hairline highlight border, soft blue shadow. */
 private fun Modifier.glass(shape: Shape = RoundedCornerShape(22.dp)): Modifier =
-    this.shadow(10.dp, shape, ambientColor = KJ.blue.copy(alpha = 0.10f), spotColor = KJ.blue.copy(alpha = 0.14f))
+    this.shadow(KJ.shadowElevation, shape, ambientColor = KJ.shadowColor.copy(alpha = 0.10f), spotColor = KJ.shadowColor.copy(alpha = 0.10f))
         .clip(shape)
         .background(Color.White.copy(alpha = 0.80f))
         .border(1.dp, Color.White.copy(alpha = 0.95f), shape)
@@ -199,7 +199,7 @@ private fun BiButton(
     val shape = RoundedCornerShape(32.dp)
     Row(
         Modifier.fillMaxWidth().height(64.dp)
-            .shadow(14.dp, shape, ambientColor = KJ.blue.copy(alpha = 0.25f), spotColor = KJ.blue.copy(alpha = 0.35f))
+            .shadow(3.dp, shape, ambientColor = KJ.blue.copy(alpha = 0.35f), spotColor = KJ.blue.copy(alpha = 0.35f))
             .clip(shape).background(brush)
             .alpha(if (loading) 0.85f else 1f)
             .clickable(enabled = !loading, onClick = onClick)

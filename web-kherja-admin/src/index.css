@@ -44,7 +44,7 @@
     --input: 226 32% 88%;
     --ring: 219.7 100% 51.4%;
 
-    --radius: 0.85rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 225 30% 30%;
@@ -78,8 +78,8 @@
 
 @layer components {
   .kj-card {
-    @apply rounded-2xl border border-border/70 bg-card;
-    box-shadow: 0 1px 2px hsl(225 64% 12% / 0.04), 0 8px 24px -12px hsl(219.7 100% 51.4% / 0.12);
+    @apply rounded-xl border border-border/60 bg-card;
+    box-shadow: 0 1px 2px hsl(225 64% 12% / 0.04), 0 4px 14px -6px hsl(225 64% 12% / 0.08);
   }
   .kj-num {
     font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -87,8 +87,8 @@
   }
   .kj-grid-bg {
     background-image:
-      radial-gradient(circle at 15% 0%, hsl(219.7 100% 51.4% / 0.10), transparent 40%),
-      radial-gradient(circle at 100% 100%, hsl(331.6 100% 26.1% / 0.08), transparent 45%);
+      radial-gradient(circle at 15% 0%, hsl(219.7 100% 51.4% / 0.07), transparent 40%),
+      radial-gradient(circle at 100% 100%, hsl(331.6 100% 26.1% / 0.04), transparent 45%);
   }
 }
 

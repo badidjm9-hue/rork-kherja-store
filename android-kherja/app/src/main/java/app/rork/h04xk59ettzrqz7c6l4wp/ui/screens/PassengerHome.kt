@@ -246,7 +246,7 @@ private fun BookingScreen(state: AppState) {
         if (pickMode == null) {
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = 620.dp).fillMaxHeight(0.58f)
-                    .shadow(24.dp, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .shadow(8.dp, RoundedCornerShape(topStart = KJ.radiusSheet, topEnd = KJ.radiusSheet))
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(KJ.canvas)
                     .verticalScroll(rememberScrollState())

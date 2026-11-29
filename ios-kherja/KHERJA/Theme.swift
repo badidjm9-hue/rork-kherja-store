@@ -25,18 +25,41 @@ enum KJ {
     static let warning = Color(hex: 0xF0A52D)
     static let white = Color.white
 
-    static let buttonGradient = LinearGradient(
-        colors: [Color(hex: 0x1668FF), blue],
-        startPoint: .top, endPoint: .bottom
-    )
-    static let burgundyGradient = LinearGradient(
-        colors: [burgundyBright, burgundy],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
+    // Official design system: royal-blue actions are flat (no glossy gradient); burgundy is a
+    // controlled accent. The names stay so every existing call site inherits the new look.
+    static let buttonGradient = LinearGradient(colors: [blue, blue], startPoint: .top, endPoint: .bottom)
+    static let burgundyGradient = LinearGradient(colors: [burgundy, burgundy], startPoint: .top, endPoint: .bottom)
+    /// Very pale blue atmosphere fading into the light-gray canvas.
     static let canvasGradient = LinearGradient(
-        colors: [Color(hex: 0xE8EDFA), canvas, canvas],
+        colors: [Color(hex: 0xE9EFFD), Color(hex: 0xF3F6FD), canvas],
         startPoint: .top, endPoint: .bottom
     )
+
+    // MARK: Tokens
+    enum Radius {
+        static let control: CGFloat = 14   // inputs, chips
+        static let button: CGFloat = 16
+        static let card: CGFloat = 18
+        static let sheet: CGFloat = 24
+    }
+    enum Size {
+        static let buttonHeight: CGFloat = 52
+        static let inputHeight: CGFloat = 52
+        static let icon: CGFloat = 20      // small, refined icons
+        static let screenPadding: CGFloat = 20
+    }
+    enum Space {
+        static let xs: CGFloat = 4
+        static let sm: CGFloat = 8
+        static let md: CGFloat = 12
+        static let lg: CGFloat = 16
+        static let xl: CGFloat = 24
+    }
+    enum Shadow {
+        static let color = Color(hex: 0x0D1B4C).opacity(0.06)
+        static let radius: CGFloat = 12
+        static let y: CGFloat = 4
+    }
 }
 
 extension Color {
@@ -65,30 +88,18 @@ struct KJLogo: View {
     }
 }
 
-// MARK: - Corner blobs (the KJ header decoration)
+// MARK: - Atmosphere (replaces the saturated corner circles)
 
+/// Soft pale-blue atmospheric wash at the top of a screen. Kept under the old `CornerBlobs`
+/// name so existing call sites adopt the new direction without behaviour changes.
 struct CornerBlobs: View {
     var showBurgundy = true
 
     var body: some View {
-        ZStack(alignment: .top) {
-            GeometryReader { geo in
-                Circle()
-                    .fill(KJ.buttonGradient)
-                    .frame(width: geo.size.width * 0.62, height: geo.size.width * 0.62)
-                    .offset(x: -geo.size.width * 0.30, y: -geo.size.width * 0.34)
-                if showBurgundy {
-                    Circle()
-                        .fill(KJ.burgundyGradient)
-                        .frame(width: geo.size.width * 0.34, height: geo.size.width * 0.34)
-                        .offset(x: geo.size.width * 0.78, y: -geo.size.width * 0.16)
-                }
-                Circle()
-                    .fill(KJ.softBlueMid.opacity(0.7))
-                    .frame(width: geo.size.width * 0.22, height: geo.size.width * 0.22)
-                    .offset(x: geo.size.width * 0.62, y: -geo.size.width * 0.02)
-            }
-        }
+        LinearGradient(
+            colors: [Color(hex: 0xDCE6FF).opacity(0.85), Color(hex: 0xEEF2FE).opacity(0.5), Color.white.opacity(0)],
+            startPoint: .top, endPoint: .bottom
+        )
         .allowsHitTesting(false)
         .ignoresSafeArea(edges: .top)
     }
@@ -103,10 +114,9 @@ struct KJCard: ViewModifier {
         content
             .padding(padding)
             .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(.white)
-                    .shadow(color: Color(hex: 0x075BFF).opacity(0.10), radius: 18, x: 0, y: 8)
-                    .shadow(color: .black.opacity(0.04), radius: 4, x: 0, y: 2)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
     }
 }
@@ -125,11 +135,11 @@ struct KJButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         KJButtonBody(
             label: configuration.label
-                .font(.system(size: 17, weight: .bold))
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 56)
-                .background(Capsule().fill(gradient)),
+                .frame(height: KJ.Size.buttonHeight)
+                .background(RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous).fill(gradient)),
             isPressed: configuration.isPressed,
             pressedScale: pressedScale,
             shadowColor: shadowColor,
@@ -145,11 +155,11 @@ struct GhostButtonStyle: ButtonStyle {
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(KJ.blue)
                 .frame(maxWidth: .infinity)
-                .frame(height: 56)
+                .frame(height: KJ.Size.buttonHeight)
                 .background(
-                    Capsule()
+                    RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous)
                         .fill(.white)
-                        .overlay(Capsule().strokeBorder(KJ.blue.opacity(0.35), lineWidth: 1.5))
+                        .overlay(RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous).strokeBorder(KJ.blue.opacity(0.30), lineWidth: 1))
                 ),
             isPressed: configuration.isPressed,
             pressedScale: 0.97,
@@ -172,8 +182,8 @@ private struct KJButtonBody<Label: View>: View {
 
     var body: some View {
         label
-            .overlay(Capsule().fill(highlight.opacity(isPressed ? 0.16 : 0)).allowsHitTesting(false))
-            .shadow(color: shadowColor.opacity(isEnabled ? (isPressed ? 0.2 : 0.35) : 0), radius: isPressed ? 8 : 14, x: 0, y: isPressed ? 4 : 8)
+            .overlay(RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous).fill(highlight.opacity(isPressed ? 0.12 : 0)).allowsHitTesting(false))
+            .shadow(color: shadowColor.opacity(isEnabled ? (isPressed ? 0.10 : 0.18) : 0), radius: isPressed ? 4 : 8, x: 0, y: isPressed ? 2 : 4)
             .opacity(isEnabled ? 1 : 0.55)
             .scaleEffect(isPressed && !reduceMotion ? pressedScale : 1)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isPressed)

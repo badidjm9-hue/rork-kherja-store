@@ -238,7 +238,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
   return (
     <span
       className={cn(
-        "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-[hsl(219.7_100%_38%)] text-xs font-bold text-white",
+        "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-white",
         className,
       )}
     >

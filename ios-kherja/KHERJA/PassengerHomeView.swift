@@ -243,7 +243,7 @@ struct PassengerHomeView: View {
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(vehicle == kind ? AnyShapeStyle(KJ.buttonGradient) : AnyShapeStyle(Color.white))
-                    .shadow(color: Color(hex: 0x075BFF).opacity(0.10), radius: 10, y: 5)
+                    .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
         }
         .buttonStyle(.plain)

@@ -125,11 +125,11 @@ fun KJButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .height(KJ.buttonHeight)
             .scale(scale)
             .alpha(enabledAlpha)
-            .shadow(if (enabled) 10.dp else 0.dp, RoundedCornerShape(18.dp), ambientColor = KJ.blue, spotColor = KJ.blue)
-            .clip(RoundedCornerShape(18.dp))
+            .shadow(if (enabled) 3.dp else 0.dp, RoundedCornerShape(KJ.radiusButton), ambientColor = KJ.blue.copy(alpha = 0.35f), spotColor = KJ.blue.copy(alpha = 0.35f))
+            .clip(RoundedCornerShape(KJ.radiusButton))
             .background(brush)
             .clickable(interaction, null, enabled = enabled && !loading) {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -155,7 +155,7 @@ fun KJButton(
                         Icon(icon, null, tint = Color.White, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text(text, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Text(text, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                 }
             }
         }
@@ -169,11 +169,11 @@ fun KJOutlineButton(text: String, modifier: Modifier = Modifier, color: Color = 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .height(KJ.buttonHeight)
             .kjPressable(interaction)
             .alpha(if (enabled) 1f else 0.5f)
-            .clip(RoundedCornerShape(16.dp))
-            .border(1.5.dp, color.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(KJ.radiusButton))
+            .border(1.dp, color.copy(alpha = 0.30f), RoundedCornerShape(KJ.radiusButton))
             .background(Color.White)
             .clickable(interaction, androidx.compose.material3.ripple(color = color), enabled = enabled) {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -186,7 +186,7 @@ fun KJOutlineButton(text: String, modifier: Modifier = Modifier, color: Color = 
             Icon(icon, null, tint = color, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, color = color, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text(text, color = color, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
     }
 }
 
@@ -194,8 +194,8 @@ fun KJOutlineButton(text: String, modifier: Modifier = Modifier, color: Color = 
 fun KJCard(modifier: Modifier = Modifier, padding: Dp = 18.dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
-            .shadow(14.dp, RoundedCornerShape(22.dp), ambientColor = KJ.blue.copy(alpha = 0.25f), spotColor = KJ.blue.copy(alpha = 0.18f))
-            .clip(RoundedCornerShape(22.dp))
+            .shadow(KJ.shadowElevation, RoundedCornerShape(KJ.radiusCard), ambientColor = KJ.shadowColor.copy(alpha = 0.10f), spotColor = KJ.shadowColor.copy(alpha = 0.10f))
+            .clip(RoundedCornerShape(KJ.radiusCard))
             .background(Color.White)
             .padding(padding),
         content = content,

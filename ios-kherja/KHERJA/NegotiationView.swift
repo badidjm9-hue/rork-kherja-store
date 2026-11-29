@@ -490,7 +490,7 @@ struct QuickReply: View {
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(.white)
-                        .shadow(color: Color(hex: 0x075BFF).opacity(0.08), radius: 8, y: 4)
+                        .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
                 )
         }
         .buttonStyle(.plain)
