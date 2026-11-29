@@ -67,6 +67,7 @@ import app.rork.h04xk59ettzrqz7c6l4wp.data.jsonOf
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.Avatar
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.EmptyState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorBanner
+import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.IconCircle
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJButton
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJCard
@@ -105,7 +106,7 @@ fun HistoryScreen(state: AppState, driver: Boolean) {
         val uid = state.userId ?: return
         runCatching { state.api.myRides(uid, driver) }
             .onSuccess { rides = it; error = null }
-            .onFailure { error = state.serverError(it); if (rides == null) rides = emptyList() }
+            .onFailure { error = state.serverError(it) }
     }
     LaunchedEffect(driver) { load() }
 
@@ -139,13 +140,16 @@ fun HistoryScreen(state: AppState, driver: Boolean) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        error?.let { ErrorBanner(it, Modifier.padding(horizontal = 20.dp)) }
+        if (rides != null) error?.let { ErrorBanner(it, Modifier.padding(horizontal = 20.dp), state.l("retry")) { scope.launch { load() } } }
         PullToRefreshBox(
             isRefreshing = refreshing,
             onRefresh = { refreshing = true; scope.launch { load(); refreshing = false } },
             modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             when {
+                rides == null && error != null -> LazyColumn(Modifier.fillMaxSize()) {
+                    item { ErrorState(state.l("load_failed"), error.orEmpty(), state.l("retry")) { error = null; scope.launch { load() } } }
+                }
                 rides == null -> SkeletonList(4, Modifier.padding(20.dp))
                 filtered.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                     item { Box(Modifier.fillMaxWidth().padding(top = 60.dp), contentAlignment = Alignment.Center) { EmptyState(Icons.Filled.History, state.l("no_trips"), state.l("no_trips_hint")) } }
@@ -227,7 +231,7 @@ fun WalletScreen(state: AppState, driver: Boolean) {
         val uid = state.userId ?: return
         runCatching { state.api.transactions(uid) }
             .onSuccess { txs = it; error = null }
-            .onFailure { error = state.serverError(it); if (txs == null) txs = emptyList() }
+            .onFailure { error = state.serverError(it) }
     }
     LaunchedEffect(driver) { load() }
 
@@ -255,7 +259,7 @@ fun WalletScreen(state: AppState, driver: Boolean) {
                         Text(if (driver) state.l("total_earnings") else state.l("total_paid"), color = Color.White.copy(alpha = 0.85f), fontWeight = FontWeight.SemiBold)
                     }
                     Spacer(Modifier.height(8.dp))
-                    Text(dzd(kotlin.math.abs(balance)), color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+                    Text(if (txs == null) "—" else dzd(kotlin.math.abs(balance)), color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Payments, null, tint = Color.White, modifier = Modifier.size(16.dp))
@@ -268,14 +272,15 @@ fun WalletScreen(state: AppState, driver: Boolean) {
                 Column(Modifier.padding(horizontal = 20.dp)) {
                     Spacer(Modifier.height(6.dp))
                     SectionTitle(state.l("transactions"))
-            error?.let {
+                    if (txs != null) error?.let {
                         Spacer(Modifier.height(8.dp))
-                        ErrorBanner(it)
+                        ErrorBanner(it, retryLabel = state.l("retry")) { scope.launch { load() } }
                     }
                 }
             }
             val list = txs
             when {
+                list == null && error != null -> item { ErrorState(state.l("load_failed"), error.orEmpty(), state.l("retry")) { error = null; scope.launch { load() } } }
                 list == null -> item { SkeletonList(3) }
                 list.isEmpty() -> item {
                     Box(Modifier.fillMaxWidth().padding(top = 30.dp), contentAlignment = Alignment.Center) {

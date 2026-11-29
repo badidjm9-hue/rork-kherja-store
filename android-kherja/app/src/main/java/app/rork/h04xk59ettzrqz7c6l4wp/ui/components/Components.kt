@@ -54,6 +54,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -244,14 +245,39 @@ fun Avatar(name: String, size: Dp = 46.dp, brush: Brush = KJ.buttonGradient) {
 }
 
 @Composable
-fun ErrorBanner(text: String, modifier: Modifier = Modifier) {
+fun ErrorBanner(text: String, modifier: Modifier = Modifier, retryLabel: String? = null, onRetry: (() -> Unit)? = null) {
     Row(
         modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(KJ.dangerBg).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Filled.ErrorOutline, null, tint = KJ.danger, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, color = KJ.danger, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(text, color = KJ.danger, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        if (retryLabel != null && onRetry != null) {
+            Text(
+                retryLabel, color = KJ.blue, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onRetry).padding(horizontal = 10.dp, vertical = 12.dp),
+            )
+        }
+    }
+}
+
+/** Full-area failure state: what happened and how to recover. */
+@Composable
+fun ErrorState(title: String, message: String, retryLabel: String, onRetry: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 32.dp, horizontal = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(64.dp).clip(CircleShape).background(KJ.dangerBg), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.ErrorOutline, null, tint = KJ.danger, modifier = Modifier.size(24.dp))
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(title, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = KJ.ink, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(4.dp))
+        Text(message, color = KJ.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(16.dp))
+        KJOutlineButton(retryLabel, onClick = onRetry)
     }
 }
 
@@ -302,7 +328,7 @@ fun EmptyState(icon: ImageVector, title: String, subtitle: String? = null) {
         Text(title, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = KJ.ink)
         if (subtitle != null) {
             Spacer(Modifier.height(4.dp))
-            Text(subtitle, color = KJ.muted, fontSize = 14.sp)
+            Text(subtitle, color = KJ.muted, fontSize = 14.sp, textAlign = TextAlign.Center)
         }
     }
 }

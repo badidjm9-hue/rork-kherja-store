@@ -13,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import app.rork.h04xk59ettzrqz7c6l4wp.data.ApiException
+import app.rork.h04xk59ettzrqz7c6l4wp.data.ErrorKeys
 import app.rork.h04xk59ettzrqz7c6l4wp.data.GeoService
 import app.rork.h04xk59ettzrqz7c6l4wp.data.LocationTracker
 import app.rork.h04xk59ettzrqz7c6l4wp.data.Profile
@@ -62,7 +64,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
     val userId: String? get() = session.userId
 
     init {
-        api.onSessionExpired = { signedIn = false; profile = null; phoneVerified = null }
+        api.onSessionExpired = { oauthError = l("err_session"); signedIn = false; profile = null; phoneVerified = null }
         viewModelScope.launch {
             val started = System.currentTimeMillis()
             bootstrap()
@@ -76,7 +78,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
 
     fun serverError(e: Throwable): String {
         Log.w("KHERJA", "server error", e)
-        return l(L10n.serverErrorKey(e.message))
+        return l(ErrorKeys.classify(e, (e as? ApiException)?.status, L10n.serverErrorKey(e.message)))
     }
 
     fun setLanguage(lang: String) {

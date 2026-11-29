@@ -73,6 +73,7 @@ import app.rork.h04xk59ettzrqz7c6l4wp.data.SavedPlace
 import app.rork.h04xk59ettzrqz7c6l4wp.data.Vehicle
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.EmptyState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorBanner
+import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.IconCircle
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJButton
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJCard
@@ -211,7 +212,7 @@ fun SavedPlacesScreen(state: AppState, onBack: () -> Unit) {
     suspend fun load() {
         runCatching { state.api.savedPlaces() }
             .onSuccess { places = it; error = null }
-            .onFailure { error = state.serverError(it); if (places == null) places = emptyList() }
+            .onFailure { error = state.serverError(it) }
     }
     LaunchedEffect(Unit) { load() }
     BackHandler(enabled = adding) { adding = false }
@@ -224,8 +225,9 @@ fun SavedPlacesScreen(state: AppState, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(KJ.canvasGradient)) {
         SubHeader(state.l("places_title"), state.l("places_subtitle"), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-            error?.let { ErrorBanner(it); Spacer(Modifier.height(10.dp)) }
+            if (places != null) error?.let { ErrorBanner(it, retryLabel = state.l("retry")) { scope.launch { load() } }; Spacer(Modifier.height(10.dp)) }
             when {
+                places == null && error != null -> ErrorState(state.l("load_failed"), error.orEmpty(), state.l("retry")) { error = null; scope.launch { load() } }
                 places == null -> SkeletonList(count = 3, modifier = Modifier.padding(top = 8.dp))
                 places.orEmpty().isEmpty() -> EmptyState(Icons.Filled.LocationOn, state.l("place_none"), state.l("place_none_hint"))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -373,7 +375,7 @@ fun NotificationsScreen(state: AppState, onBack: () -> Unit) {
     suspend fun load() {
         runCatching { state.api.notifications() }
             .onSuccess { items = it; error = null }
-            .onFailure { error = state.serverError(it); if (items == null) items = emptyList() }
+            .onFailure { error = state.serverError(it) }
     }
     LaunchedEffect(Unit) {
         load()
@@ -394,7 +396,7 @@ fun NotificationsScreen(state: AppState, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(KJ.canvasGradient)) {
         SubHeader(state.l("notif_title"), state.l("notif_subtitle"), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-            error?.let { ErrorBanner(it); Spacer(Modifier.height(10.dp)) }
+            if (items != null) error?.let { ErrorBanner(it, retryLabel = state.l("retry")) { scope.launch { load() } }; Spacer(Modifier.height(10.dp)) }
             SectionTitle(state.l("notif_prefs"))
             Spacer(Modifier.height(8.dp))
             KJCard(Modifier.fillMaxWidth()) {
@@ -416,6 +418,7 @@ fun NotificationsScreen(state: AppState, onBack: () -> Unit) {
             }
             Spacer(Modifier.height(8.dp))
             when {
+                items == null && error != null -> ErrorState(state.l("load_failed"), error.orEmpty(), state.l("retry")) { error = null; scope.launch { load() } }
                 items == null -> SkeletonList(4)
                 items.orEmpty().isEmpty() -> EmptyState(Icons.Filled.NotificationsNone, state.l("notif_none"), state.l("notif_none_hint"))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -480,7 +483,7 @@ fun VehiclesScreen(state: AppState, onBack: () -> Unit) {
         val uid = state.userId ?: return
         runCatching { state.api.myVehicles(uid) }
             .onSuccess { vehicles = it; error = null }
-            .onFailure { error = state.serverError(it); if (vehicles == null) vehicles = emptyList() }
+            .onFailure { error = state.serverError(it) }
         state.refreshProfile()
     }
     LaunchedEffect(Unit) { load() }
@@ -497,8 +500,9 @@ fun VehiclesScreen(state: AppState, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(KJ.canvasGradient)) {
         SubHeader(state.l("vehicles_title"), state.l("vehicles_subtitle"), onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-            error?.let { ErrorBanner(it); Spacer(Modifier.height(10.dp)) }
+            if (vehicles != null) error?.let { ErrorBanner(it, retryLabel = state.l("retry")) { scope.launch { load() } }; Spacer(Modifier.height(10.dp)) }
             when {
+                vehicles == null && error != null -> ErrorState(state.l("load_failed"), error.orEmpty(), state.l("retry")) { error = null; scope.launch { load() } }
                 vehicles == null -> SkeletonList(count = 3, modifier = Modifier.padding(top = 8.dp))
                 vehicles.orEmpty().isEmpty() -> EmptyState(Icons.Filled.DirectionsCar, state.l("veh_none"), state.l("veh_none_hint"))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

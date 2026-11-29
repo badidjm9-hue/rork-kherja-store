@@ -94,6 +94,7 @@ import app.rork.h04xk59ettzrqz7c6l4wp.data.jsonOf
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.Avatar
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.EmptyState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorBanner
+import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.ErrorState
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.IconCircle
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJButton
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.KJCard
@@ -260,9 +261,13 @@ fun DriverHomeScreen(state: AppState) {
         }
     }
 
+    var feedError by remember { mutableStateOf<String?>(null) }
+    var feedRetry by remember { mutableStateOf(0) }
+
     // Feed: every 5 s while online. Also catches an accepted offer → active ride.
-    LaunchedEffect(online, uid) {
+    LaunchedEffect(online, uid, feedRetry) {
         if (!online || uid == null) {
+            feedError = null
             requests = emptyList()
             return@LaunchedEffect
         }
@@ -274,8 +279,8 @@ fun DriverHomeScreen(state: AppState) {
             }
             state.api.expireStale()
             runCatching { state.api.openRequests() }
-                .onSuccess { requests = it.filter { r -> r.passengerId != uid }; error = null }
-                .onFailure { error = state.serverError(it) }
+                .onSuccess { requests = it.filter { r -> r.passengerId != uid }; feedError = null }
+                .onFailure { feedError = state.serverError(it) }
             runCatching { state.api.myDriverOffers(uid) }.onSuccess { myOffers = it }
             feedLoaded = true
             delay(5000)
@@ -338,6 +343,11 @@ fun DriverHomeScreen(state: AppState) {
             ErrorBanner(it, Modifier.padding(horizontal = 18.dp))
         }
 
+        if (online && requests.isNotEmpty()) feedError?.let {
+            Spacer(Modifier.height(10.dp))
+            ErrorBanner(it, Modifier.padding(horizontal = 18.dp), state.l("retry")) { feedRetry++ }
+        }
+
         if (!online) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
@@ -352,6 +362,10 @@ fun DriverHomeScreen(state: AppState) {
             }
         } else if (!feedLoaded) {
             SkeletonList(count = 3, modifier = Modifier.weight(1f).padding(top = 8.dp))
+        } else if (requests.isEmpty() && feedError != null) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                ErrorState(state.l("load_failed"), feedError.orEmpty(), state.l("retry")) { feedLoaded = false; feedRetry++ }
+            }
         } else if (requests.isEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 EmptyState(Icons.Filled.Inbox, state.l("no_requests"), state.l("no_requests_hint"))
