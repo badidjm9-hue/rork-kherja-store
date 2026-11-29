@@ -296,7 +296,7 @@ struct PhoneEntryView: View {
             }
             .padding(18)
             .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(.white)
                     .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
@@ -404,7 +404,7 @@ struct OtpVerifyView: View {
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity)
-                .background(RoundedRectangle(cornerRadius: 16).fill(KJ.burgundy.opacity(0.07)))
+                .background(RoundedRectangle(cornerRadius: KJ.Radius.button).fill(KJ.burgundy.opacity(0.07)))
                 .padding(.top, 18)
                 .padding(.horizontal, 30)
             }
@@ -414,10 +414,10 @@ struct OtpVerifyView: View {
                     ForEach(0..<6, id: \.self) { index in
                         let digit = index < code.count ? String(Array(code)[index]) : ""
                         let active = index == min(code.count, 5) && !loading
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous)
                             .fill(.white)
                             .overlay {
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous)
                                     .strokeBorder(active ? KJ.blue : KJ.muted.opacity(0.22), lineWidth: active ? 2 : 1)
                             }
                             .overlay {

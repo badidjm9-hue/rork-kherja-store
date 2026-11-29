@@ -192,6 +192,20 @@ private struct KJButtonBody<Label: View>: View {
     }
 }
 
+// MARK: - Form field
+
+extension View {
+    /// Standard KJ text field: 52 pt high, control radius, hairline border.
+    func kjField() -> some View {
+        self
+            .padding(.horizontal, KJ.Space.lg)
+            .padding(.vertical, KJ.Space.md)
+            .frame(minHeight: KJ.Size.inputHeight)
+            .background(RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous).fill(.white))
+            .overlay(RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous).strokeBorder(KJ.softBlueMid, lineWidth: 1))
+    }
+}
+
 // MARK: - Formatting
 
 enum KJFormat {

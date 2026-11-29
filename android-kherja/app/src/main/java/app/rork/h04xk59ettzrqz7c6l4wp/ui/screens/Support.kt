@@ -69,7 +69,7 @@ fun SupportScreen(state: AppState, onBack: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconCircle(Icons.AutoMirrored.Filled.ArrowBack, tint = KJ.ink, bg = Color.White, size = 42.dp, onClick = onBack)
                 Spacer(Modifier.width(12.dp))
-                Text(state.l("support_title"), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+                Text(state.l("support_title"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
             }
             Spacer(Modifier.height(6.dp))
             Text(state.l("support_subtitle"), color = KJ.muted, fontSize = 14.sp)
@@ -79,7 +79,7 @@ fun SupportScreen(state: AppState, onBack: () -> Unit) {
             info?.let { Text(it, color = KJ.success, fontWeight = FontWeight.Bold, fontSize = 14.sp); Spacer(Modifier.height(10.dp)) }
 
             KJCard(Modifier.fillMaxWidth()) {
-                Text(state.l("sos_title"), color = KJ.danger, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                Text(state.l("sos_title"), color = KJ.danger, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Spacer(Modifier.height(6.dp))
                 Text(state.l("sos_hint"), color = KJ.inkSoft, fontSize = 13.sp)
                 Spacer(Modifier.height(12.dp))

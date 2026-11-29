@@ -79,7 +79,7 @@ struct WalletView: View {
                     Spacer()
                 }
                 .padding(16)
-                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(KJ.softBlue))
+                .background(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous).fill(KJ.softBlue))
                 .padding(.bottom, 24)
             }
             .padding(.horizontal, 20)
@@ -172,7 +172,7 @@ struct TransactionRow: View {
         }
         .padding(14)
         .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                 .fill(.white)
                 .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
         )

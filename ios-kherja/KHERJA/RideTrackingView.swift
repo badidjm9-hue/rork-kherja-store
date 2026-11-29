@@ -104,7 +104,7 @@ struct RideTrackingView: View {
             }
 
             RideMapView(points: routePoints(ride))
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous))
                 .frame(height: 210)
 
             driverCard
@@ -179,7 +179,7 @@ struct RideTrackingView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+        .background(RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous).fill(.white))
     }
 
     // MARK: Completed

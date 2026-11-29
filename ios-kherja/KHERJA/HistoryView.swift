@@ -275,7 +275,7 @@ struct RideDetailView: View {
                         MapPoint(coordinate: CLLocationCoordinate2D(latitude: ride.pickupLat, longitude: ride.pickupLng), kind: .pickup, title: ride.pickupLabel),
                         MapPoint(coordinate: CLLocationCoordinate2D(latitude: ride.destLat, longitude: ride.destLng), kind: .destination, title: ride.destLabel),
                     ])
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous))
                     .frame(height: 180)
 
                     VStack(alignment: .leading, spacing: 14) {

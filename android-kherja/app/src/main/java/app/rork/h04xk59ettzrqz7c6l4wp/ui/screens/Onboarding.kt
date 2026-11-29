@@ -198,7 +198,7 @@ private fun LanguageStep(state: AppState, onNext: () -> Unit) {
             modifier = Modifier.width(210.dp).height(110.dp),
         )
         Spacer(Modifier.height(12.dp))
-        Text(state.l("choose_language"), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+        Text(state.l("choose_language"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
         LanguageCard("العربية", "Arabic", "ع", state.language == "ar") { state.setLanguage("ar") }
         Spacer(Modifier.height(14.dp))
@@ -215,8 +215,8 @@ private fun LanguageStep(state: AppState, onNext: () -> Unit) {
 @Composable
 private fun LanguageCard(title: String, sub: String, badge: String, selected: Boolean, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White)
-            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(20.dp))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusCard)).background(Color.White)
+            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(KJ.radiusCard))
             .clickable(onClick = onClick).padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -238,7 +238,7 @@ private fun RoleStep(state: AppState, onBack: () -> Unit, onNext: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         KJLogo(72.dp)
         Spacer(Modifier.height(18.dp))
-        Text(state.l("join_community"), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+        Text(state.l("join_community"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
         Text(state.l("what_role"), color = KJ.muted, fontSize = 15.sp)
         Spacer(Modifier.height(26.dp))
@@ -266,7 +266,7 @@ private fun RoleCard(modifier: Modifier, title: String, icon: ImageVector, image
         Spacer(Modifier.height(10.dp))
         Image(painterResource(image), null, modifier = Modifier.fillMaxWidth().height(70.dp))
         Spacer(Modifier.height(10.dp))
-        Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = if (selected) Color.White else KJ.ink)
+        Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = if (selected) Color.White else KJ.ink)
     }
 }
 
@@ -287,13 +287,13 @@ private fun PhoneStep(state: AppState, phone: String, onPhone: (String) -> Unit,
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         KJLogo(72.dp)
         Spacer(Modifier.height(20.dp))
-        Text(state.l("your_number"), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+        Text(state.l("your_number"), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
         Spacer(Modifier.height(6.dp))
         Text(state.l("sms_hint"), color = KJ.muted, fontSize = 15.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(28.dp))
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White)
-                .border(1.5.dp, KJ.softBlueMid, RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 6.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusCard)).background(Color.White)
+                .border(1.5.dp, KJ.softBlueMid, RoundedCornerShape(KJ.radiusCard)).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("🇩🇿 +213", fontWeight = FontWeight.Bold, color = KJ.ink)
@@ -380,14 +380,14 @@ private fun OtpStep(state: AppState, phone: String, devCode: String?, ctx: OtpCo
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         IconCircle(Icons.Filled.Sms, size = 72.dp)
         Spacer(Modifier.height(18.dp))
-        Text(state.l("verify_title"), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+        Text(state.l("verify_title"), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
         Spacer(Modifier.height(6.dp))
         Text("${state.l("verify_hint")} $normalized", color = KJ.muted, fontSize = 15.sp, textAlign = TextAlign.Center)
 
         if (devCode != null) {
             Spacer(Modifier.height(16.dp))
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(KJ.warningBg).padding(14.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusButton)).background(KJ.warningBg).padding(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(state.l("dev_code_banner"), color = KJ.inkSoft, fontSize = 13.sp, textAlign = TextAlign.Center)
@@ -418,8 +418,8 @@ private fun OtpStep(state: AppState, phone: String, devCode: String?, ctx: OtpCo
                         label = "otp-border-$i",
                     )
                     Box(
-                        Modifier.weight(1f).height(60.dp).clip(RoundedCornerShape(14.dp)).background(Color.White)
-                            .border(if (active) 2.dp else 1.dp, borderColor, RoundedCornerShape(14.dp)),
+                        Modifier.weight(1f).height(60.dp).clip(RoundedCornerShape(KJ.radiusControl)).background(Color.White)
+                            .border(if (active) 2.dp else 1.dp, borderColor, RoundedCornerShape(KJ.radiusControl)),
                         contentAlignment = Alignment.Center,
                     ) {
                         AnimatedContent(
@@ -478,7 +478,7 @@ fun CompleteProfileScreen(state: AppState) {
             Spacer(Modifier.height(40.dp))
             KJLogo(72.dp)
             Spacer(Modifier.height(18.dp))
-            Text(state.l("join_community"), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(state.l("join_community"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Spacer(Modifier.height(28.dp))
             Text(state.l("name"), modifier = Modifier.fillMaxWidth(), fontWeight = FontWeight.Bold, color = KJ.inkSoft)
             Spacer(Modifier.height(6.dp))
@@ -486,7 +486,7 @@ fun CompleteProfileScreen(state: AppState) {
                 value = name, onValueChange = { name = it.take(60) },
                 placeholder = { Text(state.l("your_name")) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(KJ.radiusButton),
                 colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Color.White, focusedContainerColor = Color.White, unfocusedBorderColor = KJ.softBlueMid),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -530,9 +530,9 @@ fun CityGrid(selected: String, onSelect: (String) -> Unit) {
                 row.forEach { c ->
                     val sel = c == selected
                     Box(
-                        Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(14.dp))
+                        Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(KJ.radiusControl))
                             .background(if (sel) KJ.blue else Color.White)
-                            .border(1.5.dp, if (sel) KJ.blue else KJ.softBlueMid, RoundedCornerShape(14.dp))
+                            .border(1.5.dp, if (sel) KJ.blue else KJ.softBlueMid, RoundedCornerShape(KJ.radiusControl))
                             .clickable { onSelect(c) },
                         contentAlignment = Alignment.Center,
                     ) {

@@ -241,7 +241,7 @@ struct PassengerHomeView: View {
             .frame(maxWidth: .infinity)
             .frame(height: 52)
             .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous)
                     .fill(vehicle == kind ? AnyShapeStyle(KJ.buttonGradient) : AnyShapeStyle(Color.white))
                     .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
             )
@@ -331,7 +331,7 @@ struct PassengerHomeView: View {
                 .foregroundStyle(bold ? KJ.ink : KJ.muted)
             Spacer()
             Text(value)
-                .font(.system(size: 14, weight: bold ? .heavy : .semibold))
+                .font(.system(size: 14, weight: bold ? .bold : .semibold))
                 .foregroundStyle(strike ? KJ.muted : color)
                 .strikethrough(strike)
         }
@@ -394,7 +394,7 @@ struct PassengerHomeView: View {
                 MapPoint(coordinate: CLLocationCoordinate2D(latitude: request.pickupLat, longitude: request.pickupLng), kind: .pickup, title: request.pickupLabel),
                 MapPoint(coordinate: CLLocationCoordinate2D(latitude: request.destLat, longitude: request.destLng), kind: .destination, title: request.destLabel),
             ])
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous))
             .frame(height: 190)
             .padding(.top, 14)
 

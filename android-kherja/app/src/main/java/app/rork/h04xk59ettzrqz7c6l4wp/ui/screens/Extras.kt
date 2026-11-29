@@ -98,7 +98,7 @@ private fun SubHeader(title: String, subtitle: String? = null, onBack: () -> Uni
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconCircle(Icons.AutoMirrored.Filled.ArrowBack, tint = KJ.ink, bg = Color.White, size = 42.dp, onClick = onBack)
             Spacer(Modifier.width(12.dp))
-            Text(title, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, modifier = Modifier.weight(1f))
+            Text(title, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, modifier = Modifier.weight(1f))
             trailing?.invoke()
         }
         if (subtitle != null) {
@@ -112,7 +112,7 @@ private fun SubHeader(title: String, subtitle: String? = null, onBack: () -> Uni
 private fun FormField(label: String, value: String, keyboard: KeyboardType = KeyboardType.Text, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
-        shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(KJ.radiusControl), modifier = Modifier.fillMaxWidth(),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = KJ.blue, unfocusedBorderColor = KJ.softBlueMid),
     )
@@ -121,7 +121,7 @@ private fun FormField(label: String, value: String, keyboard: KeyboardType = Key
 @Composable
 private fun ChoiceChip(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        modifier.clip(RoundedCornerShape(14.dp)).background(if (selected) KJ.blue else Color.White)
+        modifier.clip(RoundedCornerShape(KJ.radiusControl)).background(if (selected) KJ.blue else Color.White)
             .clickable(onClick = onClick).padding(vertical = 12.dp, horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -133,7 +133,7 @@ private fun ChoiceChip(label: String, selected: Boolean, modifier: Modifier = Mo
 @Composable
 fun SpaceRow(icon: ImageVector, title: String, subtitle: String, badge: String? = null, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable(onClick = onClick).padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconCircle(icon, size = 40.dp)
@@ -304,7 +304,7 @@ private fun AddPlaceScreen(state: AppState, existing: List<SavedPlace>, onBack: 
                 Spacer(Modifier.height(10.dp))
                 results.forEach { place ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { chosen = place; label = ""; results = emptyList() }.padding(vertical = 12.dp, horizontal = 8.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable { chosen = place; label = ""; results = emptyList() }.padding(vertical = 12.dp, horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconCircle(Icons.Filled.LocationOn, tint = KJ.burgundy, bg = KJ.dangerBg, size = 36.dp)
@@ -437,7 +437,7 @@ fun NotificationsScreen(state: AppState, onBack: () -> Unit) {
                                 )
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text(n.title, fontWeight = if (n.isUnread) FontWeight.ExtraBold else FontWeight.SemiBold, color = KJ.ink, fontSize = 15.sp)
+                                    Text(n.title, fontWeight = if (n.isUnread) FontWeight.Bold else FontWeight.SemiBold, color = KJ.ink, fontSize = 15.sp)
                                     if (n.body.isNotBlank()) Text(n.body, color = KJ.inkSoft, fontSize = 13.sp)
                                     Text(formatDate(n.createdAt, state.language), color = KJ.muted, fontSize = 11.sp)
                                 }
@@ -512,7 +512,7 @@ fun VehiclesScreen(state: AppState, onBack: () -> Unit) {
                                 IconCircle(if (v.category == "moto") Icons.Filled.TwoWheeler else Icons.Filled.DirectionsCar, size = 44.dp)
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text("${v.make} ${v.model}", fontWeight = FontWeight.ExtraBold, color = KJ.ink, fontSize = 16.sp)
+                                    Text("${v.make} ${v.model}", fontWeight = FontWeight.Bold, color = KJ.ink, fontSize = 16.sp)
                                     Text(
                                         listOfNotNull(v.plate, v.year?.toString(), v.color.ifBlank { null }).joinToString(" · "),
                                         color = KJ.muted, fontSize = 13.sp,

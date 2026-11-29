@@ -85,7 +85,7 @@ import java.util.Locale
 @Composable
 private fun ScreenHeader(title: String, subtitle: String? = null) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp)) {
-        Text(title, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+        Text(title, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
         if (subtitle != null) Text(subtitle, color = KJ.muted, fontSize = 14.sp)
     }
 }
@@ -299,7 +299,7 @@ fun WalletScreen(state: AppState, driver: Boolean) {
 private fun TxRow(state: AppState, tx: Transaction) {
     val credit = tx.amount >= 0
     Row(
-        Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White).padding(14.dp),
+        Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(KJ.radiusCard)).background(Color.White).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconCircle(
@@ -397,7 +397,7 @@ internal fun SettingsMain(state: AppState, onOpen: (String) -> Unit) {
                     Avatar(p?.name ?: "K", size = 60.dp)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(p?.name ?: "", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+                        Text(p?.name ?: "", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
                         Text(if (driver) state.l("driver") else state.l("passenger"), color = KJ.muted, fontSize = 13.sp)
                         if (driver && p?.driverStatus == "approved") {
                             Spacer(Modifier.height(4.dp))
@@ -627,7 +627,7 @@ internal fun SettingsMain(state: AppState, onOpen: (String) -> Unit) {
 
 @Composable
 private fun StatTile(modifier: Modifier, value: String, label: String) {
-    Column(modifier.clip(RoundedCornerShape(16.dp)).background(KJ.softBlue).padding(12.dp)) {
+    Column(modifier.clip(RoundedCornerShape(KJ.radiusButton)).background(KJ.softBlue).padding(12.dp)) {
         Text(value, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = KJ.ink)
         Text(label, color = KJ.muted, fontSize = 12.sp)
     }
@@ -637,7 +637,7 @@ private fun StatTile(modifier: Modifier, value: String, label: String) {
 private fun Field(label: String, value: String, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
-        shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(KJ.radiusControl), modifier = Modifier.fillMaxWidth(),
         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = KJ.blue, unfocusedBorderColor = KJ.softBlueMid),
     )
 }
@@ -645,7 +645,7 @@ private fun Field(label: String, value: String, onChange: (String) -> Unit) {
 @Composable
 private fun LangChip(modifier: Modifier, label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
-        modifier.clip(RoundedCornerShape(16.dp)).background(if (selected) KJ.blue else Color.White).clickable(onClick = onClick).padding(vertical = 14.dp),
+        modifier.clip(RoundedCornerShape(KJ.radiusButton)).background(if (selected) KJ.blue else Color.White).clickable(onClick = onClick).padding(vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(label, color = if (selected) Color.White else KJ.ink, fontWeight = FontWeight.Bold)
@@ -655,7 +655,7 @@ private fun LangChip(modifier: Modifier, label: String, selected: Boolean, onCli
 @Composable
 private fun InfoAction(title: String, subtitle: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable(onClick = onClick).padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

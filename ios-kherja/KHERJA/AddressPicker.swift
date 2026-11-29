@@ -47,7 +47,7 @@ struct AddressPickerSheet: View {
                 }
             }
             .padding(14)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white))
+            .background(RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous).fill(.white))
             .padding(.horizontal, 20).padding(.vertical, 12)
 
             ScrollView {

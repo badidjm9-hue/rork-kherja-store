@@ -1,6 +1,8 @@
 package app.rork.h04xk59ettzrqz7c6l4wp.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -65,10 +67,19 @@ private val colors = lightColorScheme(
     error = KJ.danger,
 )
 
+// Material components (text fields, menus, dialogs, bottom sheets) pick these up automatically.
+private val shapes = Shapes(
+    extraSmall = RoundedCornerShape(KJ.radiusControl),
+    small = RoundedCornerShape(KJ.radiusControl),
+    medium = RoundedCornerShape(KJ.radiusCard),
+    large = RoundedCornerShape(KJ.radiusSheet),
+    extraLarge = RoundedCornerShape(KJ.radiusSheet),
+)
+
 private val base = Typography()
 private val typography = Typography(
-    headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, color = KJ.ink),
-    headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 26.sp),
+    headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Bold, color = KJ.ink),
+    headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, fontSize = 26.sp),
     headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold),
     titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold),
     titleMedium = base.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -81,5 +92,5 @@ val PriceStyle = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Bold, color
 
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = colors, typography = typography, content = content)
+    MaterialTheme(colorScheme = colors, typography = typography, shapes = shapes, content = content)
 }

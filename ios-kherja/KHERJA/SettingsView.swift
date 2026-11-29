@@ -244,7 +244,7 @@ struct SettingsView: View {
             .padding(.horizontal, 14)
             .frame(height: 50)
             .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous)
                     .fill(store.language == lang ? AnyShapeStyle(KJ.buttonGradient) : AnyShapeStyle(KJ.softBlue))
             )
         }

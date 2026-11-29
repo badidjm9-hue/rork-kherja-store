@@ -51,7 +51,7 @@ private struct ErrorLine: View {
             Label(text, systemImage: "exclamationmark.triangle.fill")
                 .font(.system(size: 13, weight: .bold)).foregroundStyle(KJ.danger)
                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(KJ.dangerBg))
+                .background(RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous).fill(KJ.dangerBg))
         }
     }
 }
@@ -345,7 +345,7 @@ struct NotificationsView: View {
                                     .frame(width: 40, height: 40)
                                     .background(Circle().fill(n.isUnread ? KJ.dangerBg : KJ.softBlue))
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(n.title).font(.system(size: 15, weight: n.isUnread ? .heavy : .semibold)).foregroundStyle(KJ.ink)
+                                    Text(n.title).font(.system(size: 15, weight: n.isUnread ? .bold : .semibold)).foregroundStyle(KJ.ink)
                                     if !n.body.isEmpty { Text(n.body).font(.system(size: 13)).foregroundStyle(KJ.inkSoft) }
                                     Text(extrasDate(n.createdAt, store.language)).font(.system(size: 11)).foregroundStyle(KJ.muted)
                                 }

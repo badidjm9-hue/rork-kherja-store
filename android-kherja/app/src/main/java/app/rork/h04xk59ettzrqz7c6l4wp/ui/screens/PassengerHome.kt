@@ -225,12 +225,12 @@ private fun BookingScreen(state: AppState) {
         // Header
         Row(
             Modifier.statusBarsPadding().padding(16.dp).fillMaxWidth()
-                .shadow(10.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(Color.White)
+                .shadow(10.dp, RoundedCornerShape(KJ.radiusCard)).clip(RoundedCornerShape(KJ.radiusCard)).background(Color.White)
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("${state.l("hello")}, ${state.profile?.name?.split(" ")?.firstOrNull() ?: ""}", fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = KJ.ink)
+                Text("${state.l("hello")}, ${state.profile?.name?.split(" ")?.firstOrNull() ?: ""}", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = KJ.ink)
                 Text(
                     if (pickMode != null) state.l("point_on_map") else state.l("find_driver"),
                     color = if (pickMode != null) KJ.blue else KJ.muted, fontSize = 13.sp,
@@ -253,7 +253,7 @@ private fun BookingScreen(state: AppState) {
                     .padding(20.dp)
                     .animateContentSize(),
             ) {
-                Text(state.l("where_to"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+                Text(state.l("where_to"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
                 Spacer(Modifier.height(14.dp))
 
                 if (!hasPermission || locationUnavailable) {
@@ -401,7 +401,7 @@ private fun PlaceRow(
     muted: Boolean = false, onClick: () -> Unit, onMap: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusButton)).clickable(onClick = onClick).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
@@ -417,8 +417,8 @@ private fun PlaceRow(
 @Composable
 private fun VehicleCard(modifier: Modifier, title: String, image: Int, selected: Boolean, onClick: () -> Unit) {
     Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(if (selected) KJ.softBlue else Color.White)
-            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(18.dp))
+        modifier.clip(RoundedCornerShape(KJ.radiusCard)).background(if (selected) KJ.softBlue else Color.White)
+            .border(2.dp, if (selected) KJ.blue else KJ.softBlueMid, RoundedCornerShape(KJ.radiusCard))
             .clickable(onClick = onClick).padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -494,7 +494,7 @@ fun SummaryLine(label: String, value: String, strike: Boolean = false, bold: Boo
         Text(label, color = KJ.muted, modifier = Modifier.weight(1f), fontSize = 14.sp)
         Text(
             value, color = if (strike) KJ.muted else color,
-            fontWeight = if (bold) FontWeight.ExtraBold else FontWeight.SemiBold,
+            fontWeight = if (bold) FontWeight.Bold else FontWeight.SemiBold,
             fontSize = if (bold) 16.sp else 14.sp,
             textDecoration = if (strike) TextDecoration.LineThrough else null,
         )
@@ -533,7 +533,7 @@ private fun PlaceSearch(
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconCircle(Icons.AutoMirrored.Filled.ArrowBack, tint = KJ.ink, bg = Color.White, size = 42.dp, onClick = onClose)
             Spacer(Modifier.width(12.dp))
-            Text(title, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+            Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
         }
         Spacer(Modifier.height(14.dp))
         OutlinedTextField(
@@ -542,7 +542,7 @@ private fun PlaceSearch(
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = KJ.blue) },
             trailingIcon = { if (searching) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(KJ.radiusButton),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(),
             colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Color.White, focusedContainerColor = Color.White, unfocusedBorderColor = KJ.softBlueMid),
@@ -562,7 +562,7 @@ private fun PlaceSearch(
             if (query.trim().length < 3) {
                 items(saved) { p ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onSelect(GeoPlace(p.address, p.lat, p.lng)) }.padding(vertical = 10.dp, horizontal = 8.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable { onSelect(GeoPlace(p.address, p.lat, p.lng)) }.padding(vertical = 10.dp, horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconCircle(
@@ -579,7 +579,7 @@ private fun PlaceSearch(
             }
             items(results) { place ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onSelect(place) }.padding(vertical = 12.dp, horizontal = 8.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable { onSelect(place) }.padding(vertical = 12.dp, horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconCircle(Icons.Filled.LocationOn, tint = KJ.burgundy, bg = KJ.dangerBg, size = 36.dp)
@@ -598,7 +598,7 @@ private fun PlaceSearch(
 @Composable
 private fun SearchAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(vertical = 10.dp, horizontal = 8.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).clickable(onClick = onClick).padding(vertical = 10.dp, horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(36.dp).clip(CircleShape).background(KJ.softBlue), contentAlignment = Alignment.Center) {

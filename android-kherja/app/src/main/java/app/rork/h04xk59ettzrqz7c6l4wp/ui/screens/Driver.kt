@@ -164,7 +164,7 @@ fun DriverGate(state: AppState, driverRules: Boolean = true, content: @Composabl
             Spacer(Modifier.height(48.dp))
             IconCircle(icon, tint = tint, bg = bg, size = 84.dp)
             Spacer(Modifier.height(20.dp))
-            Text(title, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(title, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
             Text(body, color = KJ.muted, textAlign = TextAlign.Center)
             val reason = p?.statusReason
@@ -300,7 +300,7 @@ fun DriverHomeScreen(state: AppState) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("${state.l("hello")}, ${profile?.name ?: ""}", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                    Text("${state.l("hello")}, ${profile?.name ?: ""}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 22.sp)
                     Text(state.l("driver_space"), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
                 }
                 if (profile != null) {
@@ -314,7 +314,7 @@ fun DriverHomeScreen(state: AppState) {
             }
             Spacer(Modifier.height(14.dp))
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).padding(14.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusCard)).background(Color.White).padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(12.dp).clip(CircleShape).background(bg))
@@ -509,7 +509,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
         Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(state.l("new_ride_request"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, modifier = Modifier.weight(1f))
+            Text(state.l("new_ride_request"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = KJ.ink, modifier = Modifier.weight(1f))
             if (remaining != null) {
                 Pill(
                     "${state.l("expires_in")} " + String.format(Locale.US, "%d:%02d", remaining / 60, remaining % 60),
@@ -518,7 +518,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
             }
         }
         Spacer(Modifier.height(12.dp))
-        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(20.dp))) {
+        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(KJ.radiusCard))) {
             OsmMap(
                 Modifier.fillMaxSize(),
                 pins = listOf(MapPin(req.pickupLat, req.pickupLng, PinKind.Pickup), MapPin(req.destLat, req.destLng, PinKind.Destination)),
@@ -553,7 +553,7 @@ private fun OfferSheet(state: AppState, req: RideRequest, existing: Offer?, onSe
             if (p != null) {
                 Spacer(Modifier.height(12.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(KJ.successBg).padding(12.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).background(KJ.successBg).padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Filled.Payments, null, tint = KJ.success, modifier = Modifier.size(18.dp))
@@ -711,7 +711,7 @@ private fun DriverActiveRide(state: AppState, rideId: String) {
                 Spacer(Modifier.height(16.dp))
                 Text(
                     if (done) state.l("ride_done") else state.l("ride_cancelled"),
-                    fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center,
+                    fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center,
                 )
                 if (done) {
                     Spacer(Modifier.height(20.dp))

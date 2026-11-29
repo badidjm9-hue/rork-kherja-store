@@ -156,12 +156,12 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
     val active = orders.firstOrNull { it.status in if (driver) listOf("accepted", "picked_up") else listOf("open", "accepted", "picked_up") }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(KJ.canvas).padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxSize().background(KJ.canvasGradient).padding(horizontal = KJ.screenPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Spacer(Modifier.height(12.dp))
-            Text(state.l("delivery_title"), fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+            Text(state.l("delivery_title"), fontSize = 25.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
             Text(state.l(if (driver) "delivery_driver_hint" else "delivery_passenger_hint"), fontSize = 13.sp, color = KJ.muted)
             Spacer(Modifier.height(8.dp))
             error?.let { ErrorBanner(it) }
@@ -171,7 +171,7 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
 
         if (!driver && active == null) {
             item {
-                KJCard {
+                KJCard(Modifier.fillMaxWidth(), spacing = 8.dp) {
                     Text(state.l("delivery_pickup"), fontWeight = FontWeight.Bold, color = KJ.ink)
                     Text(pickup?.label ?: state.l("delivery_wait_location"), color = KJ.muted, fontSize = 13.sp)
                     OutlinedTextField(
@@ -213,7 +213,7 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
                 }
             }
             item {
-                KJCard {
+                KJCard(Modifier.fillMaxWidth(), spacing = 8.dp) {
                     Text(state.l("delivery_package"), fontWeight = FontWeight.Bold, color = KJ.ink)
                     OutlinedTextField(description, { description = it.take(300) }, modifier = Modifier.fillMaxWidth(), label = { Text(state.l("delivery_package_hint")) })
                     OutlinedTextField(recipient, { recipient = it.take(100) }, modifier = Modifier.fillMaxWidth(), label = { Text(state.l("delivery_recipient")) }, singleLine = true)
@@ -222,7 +222,7 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
                 }
             }
             item {
-                KJCard {
+                KJCard(Modifier.fillMaxWidth(), spacing = 8.dp) {
                     Text(state.l("delivery_vehicle"), fontWeight = FontWeight.Bold, color = KJ.ink)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("moto", "car").forEach { v ->
@@ -262,7 +262,7 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
 
         if (driver && active == null) {
             items(openOrders, key = { it.id }) { order ->
-                KJCard {
+                KJCard(Modifier.fillMaxWidth(), spacing = 8.dp) {
                     Text("${order.pickupLabel} → ${order.destLabel}", fontWeight = FontWeight.Bold, color = KJ.ink)
                     Text(order.packageDescription, color = KJ.muted)
                     Text("${order.distanceKm} km · ${dzd(order.deliveryFee)} · ${state.l(order.vehicle)}", color = KJ.blue, fontWeight = FontWeight.Bold)
@@ -275,7 +275,7 @@ fun DeliveryScreen(state: AppState, driver: Boolean) {
 
         active?.let { order ->
             item {
-                KJCard {
+                KJCard(Modifier.fillMaxWidth(), spacing = 8.dp) {
                     Text(state.l("delivery_active"), fontWeight = FontWeight.Bold, color = KJ.ink)
                     Text("${order.pickupLabel} → ${order.destLabel}", color = KJ.ink)
                     Text(order.packageDescription, color = KJ.muted)

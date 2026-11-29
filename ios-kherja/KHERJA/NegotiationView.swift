@@ -150,7 +150,7 @@ struct NegotiationView: View {
             Spacer()
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(KJ.softBlue))
+        .background(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous).fill(KJ.softBlue))
     }
 
     private var chatSection: some View {
@@ -212,7 +212,7 @@ struct NegotiationView: View {
             .frame(height: 6)
         }
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(.white))
+        .background(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous).fill(.white))
         .padding(.horizontal, 20)
     }
 
@@ -473,7 +473,7 @@ struct ChatBubble: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                     .fill(mine ? AnyShapeStyle(KJ.buttonGradient) : AnyShapeStyle(Color.white))
                     .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
             )
@@ -501,7 +501,7 @@ struct QuickReply: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 52)
                 .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: KJ.Radius.button, style: .continuous)
                         .fill(.white)
                         .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
                 )

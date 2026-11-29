@@ -88,7 +88,7 @@ struct DeliveryView: View {
                     passengerForm
                 }
             }
-            .padding(.horizontal, 18)
+            .padding(.horizontal, KJ.Size.screenPadding)
             .padding(.bottom, 28)
         }
         .background(KJ.canvasGradient.ignoresSafeArea())
@@ -122,7 +122,7 @@ struct DeliveryView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(store.l("delivery_destination")).font(.system(size: 14, weight: .bold)).foregroundStyle(KJ.ink)
                 TextField(store.l("delivery_destination"), text: $destinationQuery)
-                    .textFieldStyle(.roundedBorder)
+                    .kjField()
                 Button(store.l("delivery_search")) { Task { await searchDestination() } }
                     .buttonStyle(GhostButtonStyle())
                 ForEach(suggestions) { place in
@@ -146,7 +146,7 @@ struct DeliveryView: View {
                         MapPoint(coordinate: destination.coordinate, kind: .destination, title: destination.label)
                     ])
                     .frame(height: 180)
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous))
                 }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading).kjCard()
@@ -154,12 +154,12 @@ struct DeliveryView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(store.l("delivery_package")).font(.system(size: 14, weight: .bold)).foregroundStyle(KJ.ink)
                 TextField(store.l("delivery_package_hint"), text: $packageDescription, axis: .vertical)
-                    .lineLimit(2...4).textFieldStyle(.roundedBorder)
-                TextField(store.l("delivery_recipient"), text: $recipientName).textFieldStyle(.roundedBorder)
+                    .lineLimit(2...4).kjField()
+                TextField(store.l("delivery_recipient"), text: $recipientName).kjField()
                 TextField(store.l("delivery_phone"), text: $recipientPhone)
-                    .keyboardType(.phonePad).textFieldStyle(.roundedBorder)
+                    .keyboardType(.phonePad).kjField()
                 TextField(store.l("delivery_note"), text: $senderNote, axis: .vertical)
-                    .lineLimit(1...3).textFieldStyle(.roundedBorder)
+                    .lineLimit(1...3).kjField()
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading).kjCard()
 
@@ -173,7 +173,7 @@ struct DeliveryView: View {
                 Text(store.l("delivery_cash_only"))
                     .font(.system(size: 12, weight: .medium)).foregroundStyle(KJ.muted)
                 if let quote {
-                    Text("\(store.l("delivery_fee")): \(quote.deliveryFee) DZD")
+                    Text("\(store.l("delivery_fee")): \(KJFormat.dzd(quote.deliveryFee))")
                         .font(.system(size: 21, weight: .bold)).foregroundStyle(KJ.blue)
                 } else if quoteFailed {
                     KJErrorBanner(message: store.l("quote_error"), retryLabel: store.l("retry")) { Task { await updateQuote() } }
@@ -215,7 +215,7 @@ struct DeliveryView: View {
                     Text("\(order.pickupLabel) → \(order.destLabel)")
                         .font(.system(size: 15, weight: .bold)).foregroundStyle(KJ.ink)
                     Text(order.packageDescription).font(.system(size: 13)).foregroundStyle(KJ.muted)
-                    Text("\(String(format: "%.1f", order.distanceKm)) km · \(order.deliveryFee) DZD · \(order.vehicle.uppercased())")
+                    Text("\(String(format: "%.1f", order.distanceKm)) km · \(KJFormat.dzd(order.deliveryFee)) · \(store.l(order.vehicle))")
                         .font(.system(size: 14, weight: .bold)).foregroundStyle(KJ.blue)
                     Button(store.l("delivery_accept")) { Task { await claim(order) } }
                         .buttonStyle(KJButtonStyle()).disabled(busy)
@@ -235,7 +235,7 @@ struct DeliveryView: View {
                 Text("\(order.recipientName ?? "") · \(order.recipientPhone ?? "")")
                     .font(.system(size: 14, weight: .semibold)).foregroundStyle(KJ.ink)
             }
-            Text("\(order.deliveryFee) DZD · \(store.l("delivery_cash_only"))")
+            Text("\(KJFormat.dzd(order.deliveryFee)) · \(store.l("delivery_cash_only"))")
                 .font(.system(size: 15, weight: .bold)).foregroundStyle(KJ.blue)
             Text(store.l("delivery_status_\(order.status)"))
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(KJ.muted)

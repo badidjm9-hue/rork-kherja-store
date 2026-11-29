@@ -192,13 +192,14 @@ fun KJOutlineButton(text: String, modifier: Modifier = Modifier, color: Color = 
 }
 
 @Composable
-fun KJCard(modifier: Modifier = Modifier, padding: Dp = 18.dp, content: @Composable ColumnScope.() -> Unit) {
+fun KJCard(modifier: Modifier = Modifier, padding: Dp = 18.dp, spacing: Dp = 0.dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
             .shadow(KJ.shadowElevation, RoundedCornerShape(KJ.radiusCard), ambientColor = KJ.shadowColor.copy(alpha = 0.10f), spotColor = KJ.shadowColor.copy(alpha = 0.10f))
             .clip(RoundedCornerShape(KJ.radiusCard))
             .background(Color.White)
             .padding(padding),
+        verticalArrangement = Arrangement.spacedBy(spacing),
         content = content,
     )
 }
@@ -247,7 +248,7 @@ fun Avatar(name: String, size: Dp = 46.dp, brush: Brush = KJ.buttonGradient) {
 @Composable
 fun ErrorBanner(text: String, modifier: Modifier = Modifier, retryLabel: String? = null, onRetry: (() -> Unit)? = null) {
     Row(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(KJ.dangerBg).padding(12.dp),
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(KJ.radiusControl)).background(KJ.dangerBg).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Filled.ErrorOutline, null, tint = KJ.danger, modifier = Modifier.size(18.dp))
@@ -312,7 +313,7 @@ fun IconCircle(icon: ImageVector, tint: Color = KJ.blue, bg: Color = KJ.softBlue
 
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier = modifier, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink)
+    Text(text, modifier = modifier, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = KJ.ink)
 }
 
 @Composable

@@ -670,7 +670,7 @@ struct DriverOfferSheet: View {
         }
         .frame(maxWidth: .infinity)
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(.white))
+        .background(RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous).fill(.white))
         .padding(.horizontal, 20)
     }
 
@@ -685,7 +685,7 @@ struct DriverOfferSheet: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(RoundedRectangle(cornerRadius: 14).fill(.white))
+        .background(RoundedRectangle(cornerRadius: KJ.Radius.control).fill(.white))
     }
 
     private func adjust(_ delta: Int) {
@@ -839,7 +839,7 @@ struct DriverProfileView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .clipShape(RoundedRectangle(cornerRadius: KJ.Radius.card))
 
                 field(store.l("brand"), $make)
                 field(store.l("model"), $model)
@@ -1035,7 +1035,7 @@ struct DriverProfileView: View {
                 .foregroundStyle(KJ.ink)
                 .padding(14)
                 .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: KJ.Radius.control, style: .continuous)
                         .fill(.white)
                         .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
                 )

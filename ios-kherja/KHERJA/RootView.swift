@@ -133,7 +133,7 @@ struct CompleteProfileView: View {
                 .foregroundStyle(KJ.ink)
                 .padding(18)
                 .background(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: KJ.Radius.card, style: .continuous)
                         .fill(.white)
                         .shadow(color: KJ.Shadow.color, radius: KJ.Shadow.radius, x: 0, y: KJ.Shadow.y)
                 )

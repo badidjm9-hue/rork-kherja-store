@@ -374,7 +374,7 @@ fun ChatBubble(text: String, mine: Boolean) {
                 text,
                 color = if (mine) Color.White else KJ.ink,
                 modifier = Modifier.widthIn(max = 280.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(KJ.radiusCard))
                     .background(if (mine) KJ.blue else Color.White)
                     .padding(horizontal = 14.dp, vertical = 9.dp),
             )
@@ -455,7 +455,7 @@ fun RideTrackingScreen(state: AppState, rideId: String) {
             if (r.status == "cancelled") {
                 var shake by remember { mutableStateOf(0) }
                 LaunchedEffect(Unit) { shake = 1 }
-                Text(state.l("ride_cancelled"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = KJ.danger, modifier = Modifier.kjShake(shake))
+                Text(state.l("ride_cancelled"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = KJ.danger, modifier = Modifier.kjShake(shake))
                 Spacer(Modifier.height(16.dp))
                 KJButton(state.l("back_home")) { state.setActiveRide(null) }
                 return@Column
@@ -476,7 +476,7 @@ fun RideTrackingScreen(state: AppState, rideId: String) {
                         "started" -> state.l("status_started")
                         else -> state.l("driver_on_way")
                     },
-                    fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink,
+                    fontSize = 22.sp, fontWeight = FontWeight.Bold, color = KJ.ink,
                 )
             }
             Spacer(Modifier.height(12.dp))
@@ -612,7 +612,7 @@ private fun RatingScreen(state: AppState, ride: Ride, driver: Profile?) {
             Spacer(Modifier.height(20.dp))
             IconCircle(Icons.Filled.CheckCircle, tint = KJ.success, bg = KJ.successBg, size = 80.dp)
             Spacer(Modifier.height(16.dp))
-            Text(state.l("arrived_destination"), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(state.l("arrived_destination"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Text(state.l("thanks_kherja"), color = KJ.muted)
             Spacer(Modifier.height(20.dp))
             KJCard(Modifier.fillMaxWidth()) {
@@ -626,7 +626,7 @@ private fun RatingScreen(state: AppState, ride: Ride, driver: Profile?) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Avatar(driver?.name ?: "K", size = 56.dp)
                     Spacer(Modifier.height(8.dp))
-                    Text(state.l("rate_ride"), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = KJ.ink)
+                    Text(state.l("rate_ride"), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = KJ.ink)
                     Text(state.l("rate_hint"), color = KJ.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -651,7 +651,7 @@ private fun RatingScreen(state: AppState, ride: Ride, driver: Profile?) {
                     OutlinedTextField(
                         value = comment, onValueChange = { comment = it.take(300) },
                         placeholder = { Text(state.l("add_comment")) },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(KJ.radiusButton),
                         modifier = Modifier.fillMaxWidth().height(100.dp),
                         colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = KJ.softBlueMid),
                     )

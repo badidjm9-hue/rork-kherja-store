@@ -144,7 +144,7 @@ private fun GlassField(
         Icon(icon, null, tint = KJ.ink, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(primary, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = KJ.ink)
+            Text(primary, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = KJ.ink)
             Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 if (value.isEmpty()) Text(secondary, color = KJ.muted, fontSize = 15.sp)
                 BasicTextField(
@@ -178,7 +178,7 @@ private fun GlassField(
 @Composable
 private fun CountryChip() {
     Row(
-        Modifier.clip(RoundedCornerShape(18.dp)).background(KJ.softBlue.copy(alpha = 0.7f)).padding(horizontal = 12.dp, vertical = 8.dp),
+        Modifier.clip(RoundedCornerShape(KJ.radiusCard)).background(KJ.softBlue.copy(alpha = 0.7f)).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("🇩🇿", fontSize = 18.sp)
@@ -208,7 +208,7 @@ private fun BiButton(
     ) {
         Spacer(Modifier.width(24.dp))
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(primary, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+            Text(primary, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
             Text(secondary, color = Color.White.copy(alpha = 0.92f), fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
         if (loading) {
@@ -237,7 +237,7 @@ private fun AuthTabs(state: AppState, register: Boolean, onSelect: (Boolean) -> 
                     Spacer(Modifier.width(10.dp))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(primary, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = if (active) Color.White else KJ.ink)
+                    Text(primary, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = if (active) Color.White else KJ.ink)
                     Text(secondary, fontSize = 13.sp, color = if (active) Color.White.copy(alpha = 0.92f) else KJ.inkSoft)
                 }
             }
@@ -316,7 +316,7 @@ private fun RoleChoice(state: AppState, labelKey: String, image: Int, selected: 
         ) { if (selected) Box(Modifier.size(11.dp).clip(CircleShape).background(KJ.blue)) }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
-            Text(primary, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = KJ.ink, maxLines = 1)
+            Text(primary, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = KJ.ink, maxLines = 1)
             Text(secondary, fontSize = 13.sp, color = KJ.inkSoft, maxLines = 1)
         }
         Image(painterResource(image), null, modifier = Modifier.width(54.dp).height(40.dp))
@@ -406,13 +406,13 @@ fun AuthStep(
         if (register) {
             val (t1, t2) = bi(state, "auth_register_title")
             Spacer(Modifier.height(10.dp))
-            Text(t1, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(t1, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Text(t2, fontSize = 18.sp, color = KJ.inkSoft, textAlign = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
             Text(bi(state, "auth_join").first, fontSize = 14.sp, color = KJ.muted, textAlign = TextAlign.Center)
         } else {
             Spacer(Modifier.height(6.dp))
-            Text(L10n.string("app_tagline_ar", "ar"), fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(L10n.string("app_tagline_ar", "ar"), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Text(L10n.string("app_tagline", "fr"), fontSize = 14.sp, color = KJ.inkSoft, textAlign = TextAlign.Center)
             Image(
                 painterResource(R.drawable.kj_duo), null,
@@ -505,7 +505,7 @@ fun AuthStep(
         val (l1, _) = bi(state, if (register) "auth_signin_link" else "auth_create_link")
         Text(q1, color = KJ.inkSoft, fontSize = 14.sp)
         Text(
-            l1, color = KJ.burgundy, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp,
+            l1, color = KJ.burgundy, fontWeight = FontWeight.Bold, fontSize = 16.sp,
             modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { register = !register; error = null; state.oauthError = null }.padding(8.dp),
         )
         Spacer(Modifier.height(28.dp))
@@ -546,7 +546,7 @@ fun ForgotStep(state: AppState, onOtp: (phone: String, ctx: OtpContext, devCode:
         KJLogo(72.dp)
         Spacer(Modifier.height(14.dp))
         val (t1, t2) = bi(state, "auth_forgot_title")
-        Text(t1, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+        Text(t1, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
         Text(t2, fontSize = 16.sp, color = KJ.inkSoft, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(bi(state, "auth_forgot_hint").first, fontSize = 14.sp, color = KJ.muted, textAlign = TextAlign.Center)
@@ -626,7 +626,7 @@ fun LinkPhoneScreen(state: AppState) {
             KJLogo(72.dp)
             Spacer(Modifier.height(14.dp))
             val (t1, t2) = bi(state, "link_title")
-            Text(t1, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = KJ.ink, textAlign = TextAlign.Center)
+            Text(t1, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = KJ.ink, textAlign = TextAlign.Center)
             Text(t2, fontSize = 16.sp, color = KJ.inkSoft, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
             Text(bi(state, "link_hint").first, fontSize = 14.sp, color = KJ.muted, textAlign = TextAlign.Center)
