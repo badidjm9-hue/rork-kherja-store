@@ -226,7 +226,7 @@ fun SavedPlacesScreen(state: AppState, onBack: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             error?.let { ErrorBanner(it); Spacer(Modifier.height(10.dp)) }
             when {
-                places == null -> Box(Modifier.fillMaxWidth().padding(top = 40.dp), contentAlignment = Alignment.Center) { PulsingDots() }
+                places == null -> SkeletonList(count = 3, modifier = Modifier.padding(top = 8.dp))
                 places.orEmpty().isEmpty() -> EmptyState(Icons.Filled.LocationOn, state.l("place_none"), state.l("place_none_hint"))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     places.orEmpty().forEach { p ->
@@ -499,7 +499,7 @@ fun VehiclesScreen(state: AppState, onBack: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             error?.let { ErrorBanner(it); Spacer(Modifier.height(10.dp)) }
             when {
-                vehicles == null -> Box(Modifier.fillMaxWidth().padding(top = 40.dp), contentAlignment = Alignment.Center) { PulsingDots() }
+                vehicles == null -> SkeletonList(count = 3, modifier = Modifier.padding(top = 8.dp))
                 vehicles.orEmpty().isEmpty() -> EmptyState(Icons.Filled.DirectionsCar, state.l("veh_none"), state.l("veh_none_hint"))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     vehicles.orEmpty().forEach { v ->
@@ -655,7 +655,7 @@ fun ReceiptScreen(state: AppState, rideId: String, onBack: () -> Unit) {
         SubHeader(state.l("receipt_title"), null, onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             when {
-                loading -> Box(Modifier.fillMaxWidth().padding(top = 40.dp), contentAlignment = Alignment.Center) { PulsingDots() }
+                loading -> SkeletonList(count = 3, modifier = Modifier.padding(top = 8.dp))
                 receipt == null -> {
                     error?.let { ErrorBanner(it) }
                     EmptyState(Icons.Filled.Receipt, state.l("receipt_title"), state.l("receipt_unavailable"))

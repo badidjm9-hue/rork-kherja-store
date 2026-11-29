@@ -140,7 +140,7 @@ struct SavedPlacesView: View {
                 VStack(spacing: 12) {
                     ErrorLine(text: error)
                     if places == nil {
-                        PulsingDots().padding(.top, 30)
+                        SkeletonList(count: 3).padding(.top, 8)
                     } else if places?.isEmpty == true {
                         ExtrasEmpty(icon: "mappin.slash", title: store.l("place_none"), hint: store.l("place_none_hint"))
                     } else {
@@ -406,7 +406,7 @@ struct VehiclesView: View {
                 VStack(spacing: 12) {
                     ErrorLine(text: error)
                     if items == nil {
-                        PulsingDots().padding(.top, 30)
+                        SkeletonList(count: 3).padding(.top, 8)
                     } else if items?.isEmpty == true {
                         ExtrasEmpty(icon: "car", title: store.l("veh_none"), hint: store.l("veh_none_hint"))
                     } else {

@@ -107,8 +107,10 @@ export function Spinner({ className }: { className?: string }) {
 
 export function LoadingBlock() {
   return (
-    <div className="flex items-center justify-center py-16">
-      <Spinner className="h-6 w-6" />
+    <div className="space-y-3 p-4" role="status" aria-busy="true">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="kj-skeleton h-10 rounded-lg" style={{ opacity: 1 - i * 0.18 }} />
+      ))}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 package app.rork.h04xk59ettzrqz7c6l4wp.ui.screens
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.SkeletonList
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.kjPressable
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.kjPop
 import app.rork.h04xk59ettzrqz7c6l4wp.ui.components.kjReveal
@@ -350,7 +351,7 @@ fun DriverHomeScreen(state: AppState) {
                 }
             }
         } else if (!feedLoaded) {
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { PulsingDots() }
+            SkeletonList(count = 3, modifier = Modifier.weight(1f).padding(top = 8.dp))
         } else if (requests.isEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 EmptyState(Icons.Filled.Inbox, state.l("no_requests"), state.l("no_requests_hint"))

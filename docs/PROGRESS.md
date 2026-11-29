@@ -333,3 +333,8 @@ Known limits
 - Shared `KJEmptyState` (iOS Theme.swift; Android `EmptyState` aligned): 24 pt icon in 64 pt soft circle, semibold title. Used by Driver requests/go-online, History, Extras (places/notifications/vehicles).
 - Oversized icons reduced (driver status 40→32, empty states 40–52→24). Heavy/black font weights → bold on iOS and Android (Splash/Welcome untouched).
 - Still open: per-screen visual QA, loading/error-state coverage audit, AR/FR/EN QA on device, iOS/Android compile (no toolchain here).
+
+### Phase 2, step C
+- Loading states: remaining list spinners/pulsing dots replaced by skeletons (iOS Extras places; Android Extras places/vehicles/rides, Driver feed; Admin `LoadingBlock` now skeleton rows). Negotiation "searching for driver" dots and button spinners intentionally kept.
+- Admin audit: every page has loading/error/empty handling (Drivers/Passengers via shared `PeopleTable`).
+- Checks: Admin tsc OK, vitest 12/12, build OK, lint 0 errors / 12 warnings. iOS/Android not compiled (no toolchain); AR/FR/EN device QA still open.
